@@ -63,6 +63,11 @@ export function Contacts({ profile }: ContactsProps) {
   const githubUrl = profile?.githubUrl ?? "https://github.com/muhammadzaini213";
   const linkedinUrl = profile?.linkedinUrl ?? "https://www.linkedin.com/in/muhammad-zaini-a8582b306";
   const cvPdfUrl = profile?.cvPdfUrl ?? "/cv-muhammad-zaini.pdf";
+  const cvDownloadUrl = cvPdfUrl.includes(
+    "/storage/v1/object/public/portfolio-assets/files/"
+  )
+    ? "/api/cv/download"
+    : cvPdfUrl;
   const portfolioPdf = profile?.portfolioPdf ?? itchioUrl;
 
   const CONTACT_LINKS = [
@@ -142,7 +147,7 @@ export function Contacts({ profile }: ContactsProps) {
 
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href={cvPdfUrl}
+                  href={cvDownloadUrl}
                   download
                   className="group flex items-center justify-center gap-2 rounded-full border border-white/15 py-3.5 text-white/50 transition-all hover:border-[#fed001]/60 hover:text-[#fed001] active:scale-95"
                 >
