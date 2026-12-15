@@ -18,11 +18,11 @@
 ## Preview
 
 <p align="center">
-  <img src="public/images/og-preview.png" width="48%" alt="Portfolio preview" />
-  <img src="public/images/profile.png" width="48%" alt="Profile image" />
+  <img src="public/images/screenshots/home.png" width="48%" alt="Home page" />
+  <img src="public/images/screenshots/projects.png" width="48%" alt="Projects page" />
 </p>
 
-> Public site and profile asset — projects, featured work, articles and contact links.
+> Live at [zaini.web.id](https://zaini.web.id) — home page and projects archive.
 
 ## Features
 
