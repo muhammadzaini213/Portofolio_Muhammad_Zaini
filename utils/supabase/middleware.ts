@@ -1,7 +1,21 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+// File statis (google verification, robots.txt, sitemap, dll) tidak boleh di-rewrite
+const PUBLIC_FILE = /\.(?:html|txt|xml|webmanifest|json|ico|svg|png|jpg|jpeg|gif|webp|avif|css|js|map|woff2?|ttf)$/i;
+
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Skip middleware untuk file statis di /public
+  if (
+    pathname.startsWith("/_next") ||
+    pathname === "/favicon.ico" ||
+    PUBLIC_FILE.test(pathname)
+  ) {
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({
     request: {
       headers: request.headers,
@@ -35,7 +49,6 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
   const isAdminRoute = pathname.startsWith("/admin");
 
   if (isAdminRoute) {
@@ -73,6 +86,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:html|txt|xml|webmanifest|json|ico|svg|png|jpg|jpeg|gif|webp|avif|css|js|map|woff2?|ttf)$).*)",
   ],
 };
