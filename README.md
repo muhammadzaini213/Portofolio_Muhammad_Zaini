@@ -18,10 +18,10 @@
 ## Preview
 
 <p align="center">
-  <img src="public/images/screenshots/home.png" width="100%" alt="Home hero section" />
+  <img src="public/images/screenshots/home.png" width="100%" alt="Hero and about sections" />
 </p>
 
-> Live at [zaini.web.id](https://zaini.web.id) — hero section.
+> Live at [zaini.web.id](https://zaini.web.id) — hero and about sections.
 
 ## Features
 
