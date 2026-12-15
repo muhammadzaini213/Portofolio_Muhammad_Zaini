@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="left">
 
-## Getting Started
+# Zaini Portfolio
 
-First, run the development server:
+**Personal portfolio and admin panel for a Unity game developer — projects, articles and site settings managed from one dashboard.**
+
+</div>
+
+[![Next.js](https://img.shields.io/badge/Next.js-fed001?style=for-the-badge&logo=nextdotjs&logoColor=1a1a00)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-2d2d2d?style=for-the-badge&logo=react&logoColor=fed001)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-fed001?style=for-the-badge&logo=typescript&logoColor=1a1a00)](https://www.typescriptlang.org)
+[![Prisma](https://img.shields.io/badge/Prisma-2d2d2d?style=for-the-badge&logo=prisma&logoColor=fed001)](https://www.prisma.io)
+[![Supabase](https://img.shields.io/badge/Supabase-fed001?style=for-the-badge&logo=supabase&logoColor=1a1a00)](https://supabase.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-2d2d2d?style=for-the-badge&logo=tailwindcss&logoColor=fed001)](https://tailwindcss.com)
+[![Vercel](https://img.shields.io/badge/Vercel-fed001?style=for-the-badge&logo=vercel&logoColor=1a1a00)](https://vercel.com)
+[![License](https://img.shields.io/badge/License-2d2d2d?style=for-the-badge&logo=opensourceinitiative&logoColor=fed001)](#license)
+
+## Preview
+
+<p align="center">
+  <img src="public/images/og-preview.png" width="48%" alt="Portfolio preview" />
+  <img src="public/images/profile.png" width="48%" alt="Profile image" />
+</p>
+
+> Public site and profile asset — projects, featured work, articles and contact links.
+
+## Features
+
+**Project showcase:** Projects store Markdown content, role, cover image and external link — featured and home-display flags control where each project appears.
+
+**Article publishing:** Articles have slug, summary, body, draft/publish toggle and timestamps — served at `/articles/[slug]`.
+
+**Admin panel:** `/admin` routes edit projects, articles and site settings — protected by Supabase JWT with `user.app_metadata.role === "admin"`.
+
+**Rich text editor:** TipTap editor stores content as Markdown in PostgreSQL — rendered on the public site with `react-markdown` and `remark-gfm`.
+
+**CV download:** Profile stores a CV PDF URL in Supabase Storage — `/api/cv/download` redirects to the direct file.
+
+## Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 1. Clone the repository
+git clone https://github.com/muhammadzaini213/Portofolio_Muhammad_Zaini.git
+
+# 2. Enter the project directory
+cd Portofolio_Muhammad_Zaini
+
+# 3. Install dependencies
+npm install
+
+# 4. Create the .env file with the variables below
+touch .env
+
+# 5. Generate the Prisma client
+npx prisma generate
+
+# 6. Seed the database with initial data
+npx prisma db seed
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Required | Use |
+|---|---|---|
+| `DATABASE_URL` | Yes | PostgreSQL connection string for Prisma |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL for auth and storage |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Supabase anon key for client and server auth |
+| `NEXT_PUBLIC_SITE_URL` | No | Base URL used by the logout redirect |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Node.js 26 is set in `package.json` engines.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+```bash
+# 1. Start the development server
+npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+# 2. Build for production (runs prisma generate first)
+npm run build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 3. Start the production server
+npm run start
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 4. Lint the codebase
+npm run lint
 
-## Deploy on Vercel
+# 5. Re-seed the database
+npx prisma db seed
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> Development server runs at `http://localhost:3000`. Admin routes live under `/admin`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Data models
+
+| Type | Content | Fields |
+|---|---|---|
+| `SiteConfig` | Singleton hero and about section | `heroTitle`, `heroSubtitle`, `aboutText`, `aboutSubtext`, `profileImg` |
+| `Project` | Portfolio project | `id`, `slug`, `title`, `role`, `desc`, `content`, `img`, `link`, `featured`, `homeDisplay`, `createdAt` |
+| `Article` | Blog article | `id`, `slug`, `title`, `desc`, `content`, `published`, `createdAt`, `updatedAt` |
+| `Profile` | Singleton contact links and CV files | `email`, `itchioUrl`, `githubUrl`, `linkedinUrl`, `cvPdfUrl`, `portfolioPdf` |
+| `SiteMetadata` | Singleton SEO and social preview settings | `title`, `description`, `siteUrl`, `ogImage`, `twitterImage`, `whatsappImage`, `googleVerifyId` |
+
+> `SiteConfig`, `Profile` and `SiteMetadata` are singleton rows with `id = 1`.
+
+## Project structure
+
+```text
+Portofolio_Muhammad_Zaini/
+├── app/                           # Next.js App Router pages and routes
+│   ├── admin/                     # Protected admin panel
+│   │   ├── projects/              # Project list, create and edit
+│   │   ├── articles/              # Article list, create and edit
+│   │   └── settings/              # Site, profile and metadata forms
+│   ├── api/                       # Auth logout and CV download routes
+│   ├── articles/                  # Public article list and detail
+│   ├── projects/                  # Public project list and detail
+│   ├── login/                     # Supabase login page
+│   ├── [...catchAll]/             # Not-found fallback route
+│   └── layout.tsx                 # Fonts, metadata and analytics
+├── components/                    # Public UI components
+│   └── admin/Editor.tsx           # TipTap Markdown editor
+├── lib/                           # Prisma client, slug and upload helpers
+├── utils/supabase/                # Browser, server and middleware clients
+├── prisma/                        # Schema and seed file
+├── public/images/                 # Project, article and preview images
+├── proxy.ts                       # Re-exports Supabase middleware
+└── next.config.ts                 # Image domains configuration
+```
+
+## Middleware
+
+Middleware lives at `utils/supabase/middleware.ts` — not the root `middleware.ts`. `proxy.ts` re-exports it.
+
+```text
+Request → proxy.ts → utils/supabase/middleware.ts
+  /admin/* + no user       → redirect /login
+  /admin/* + non-admin     → redirect /
+  /admin/* + admin role    → allow
+```
+
+> Admin access requires `user.app_metadata.role === "admin"` in the Supabase JWT.
+
+## Storage
+
+Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upload.ts`. The helper returns public URLs directly.
+
+## Deployment
+
+Deploy on Vercel and set the four environment variables in the project settings.
+
+> `npm run build` runs `prisma generate && next build` — the Prisma client is generated before the Next.js build.
+
+## License
+
+Proprietary — see [LICENSE](LICENSE).
+
+## Connect
+
+[![GitHub](https://img.shields.io/badge/GitHub-2d2d2d?style=for-the-badge&logo=github&logoColor=fed001)](https://github.com/muhammadzaini213)
+[![itch.io](https://img.shields.io/badge/itch.io-fed001?style=for-the-badge&logo=itchdotio&logoColor=1a1a00)](https://lordzaini.itch.io)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-2d2d2d?style=for-the-badge&logo=linkedin&logoColor=fed001)](https://www.linkedin.com/in/muhammad-zaini-a8582b306)
