@@ -18,11 +18,10 @@
 ## Preview
 
 <p align="center">
-  <img src="public/images/screenshots/home.png" width="48%" alt="Home page" />
-  <img src="public/images/screenshots/projects.png" width="48%" alt="Projects page" />
+  <img src="public/images/screenshots/home.png" width="100%" alt="Home hero section" />
 </p>
 
-> Live at [zaini.web.id](https://zaini.web.id) — home page and projects archive.
+> Live at [zaini.web.id](https://zaini.web.id) — hero section.
 
 ## Features
 
