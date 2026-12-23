@@ -7,11 +7,14 @@ const PUBLIC_FILE = /\.(?:html|txt|xml|webmanifest|json|ico|svg|png|jpg|jpeg|gif
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Skip middleware untuk file statis di /public
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  // Skip middleware untuk file statis di /public. /admin selalu dicek, apa pun akhiran path-nya.
   if (
-    pathname.startsWith("/_next") ||
-    pathname === "/favicon.ico" ||
-    PUBLIC_FILE.test(pathname)
+    !isAdminRoute &&
+    (pathname.startsWith("/_next") ||
+      pathname === "/favicon.ico" ||
+      PUBLIC_FILE.test(pathname))
   ) {
     return NextResponse.next();
   }
@@ -49,8 +52,6 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isAdminRoute = pathname.startsWith("/admin");
-
   if (isAdminRoute) {
     if (!user) {
       const url = request.nextUrl.clone();
@@ -83,9 +84,3 @@ export async function middleware(request: NextRequest) {
 
   return supabaseResponse;
 }
-
-export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:html|txt|xml|webmanifest|json|ico|svg|png|jpg|jpeg|gif|webp|avif|css|js|map|woff2?|ttf)$).*)",
-  ],
-};
