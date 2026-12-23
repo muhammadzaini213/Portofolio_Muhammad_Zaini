@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
@@ -13,6 +14,8 @@ export async function updateProject(
   formData: FormData,
   content: string
 ): Promise<ActionResult> {
+  await requireAdmin();
+
   try {
     const title = formData.get("title") as string;
     const role = formData.get("role") as string;
@@ -52,6 +55,8 @@ export async function updateProject(
 }
 
 export async function deleteProject(id: string): Promise<ActionResult> {
+  await requireAdmin();
+
   try {
     await prisma.project.delete({
       where: { id },
