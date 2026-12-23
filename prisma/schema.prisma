@@ -27,6 +27,7 @@ model Project {
   content     String   @db.Text // Markdown detail proyek
   img         String
   link        String?
+  category    String   @default("game") // "game" | "software"
   featured    Boolean  @default(false)
   homeDisplay Boolean  @default(false)
   createdAt   DateTime @default(now())

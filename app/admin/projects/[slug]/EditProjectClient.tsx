@@ -23,6 +23,7 @@ interface Project {
   desc: string;
   img: string;
   link: string | null;
+  category: string;
   content: string;
   featured: boolean;
   homeDisplay: boolean;
@@ -220,6 +221,13 @@ export default function EditProjectClient({ project }: { project: Project }) {
                 defaultValue={project.role}
                 className="w-full bg-white/5 border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all"
               />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="category" className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Category</label>
+              <select id="category" name="category" defaultValue={project.category} className="w-full bg-[#1a1a1a] border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all">
+                <option value="game">Game</option>
+                <option value="software">Software</option>
+              </select>
             </div>
             <div className="space-y-2">
               <label className="text-[10px] text-white/40 uppercase tracking-widest font-bold">External_Link (Optional)</label>

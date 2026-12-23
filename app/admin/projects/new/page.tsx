@@ -103,6 +103,13 @@ export default function NewProjectPage() {
               <input name="role" required className="w-full bg-white/5 border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all" placeholder="e.g. Lead Gameplay Programmer" />
             </div>
             <div className="space-y-2">
+              <label htmlFor="category" className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Category</label>
+              <select id="category" name="category" defaultValue="game" className="w-full bg-[#1a1a1a] border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all">
+                <option value="game">Game</option>
+                <option value="software">Software</option>
+              </select>
+            </div>
+            <div className="space-y-2">
               <label className="text-[10px] text-white/40 uppercase tracking-widest font-bold">External_Link (Optional)</label>
               <input name="link" className="w-full bg-white/5 border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all" placeholder="https://itch.io/project-demo" />
             </div>

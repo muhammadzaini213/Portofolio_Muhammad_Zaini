@@ -2,6 +2,7 @@
 // Jalankan dengan: npx ts-node prisma/seed.ts
 // atau: npx prisma db seed
 
+import { readFileSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
@@ -101,6 +102,12 @@ async function main() {
       update: {},
       create: p,
     });
+  }
+
+  // Software projects: SQL yang sama dengan yang dipakai untuk database live
+  const softwareSql = readFileSync(new URL("./software.sql", import.meta.url), "utf8");
+  for (const statement of softwareSql.split(/;\s*\n/).filter((s) => s.trim())) {
+    await prisma.$executeRawUnsafe(statement);
   }
 
   // ── Articles ─────────────────────────────────────────────────────────────────

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Metadata } from "next";
+import { linkLabels } from "@/lib/category";
 import { Content } from "@/components/Content";
 
 export async function generateStaticParams() {
@@ -103,14 +104,14 @@ export default async function ProjectDetail({
 
               {project.link && (
                 <>
-                  <h4 className="text-[#fed001] font-mono text-xs uppercase tracking-widest mb-4">Play the Game</h4>
+                  <h4 className="text-[#fed001] font-mono text-xs uppercase tracking-widest mb-4">{linkLabels(project.category, project.link).heading}</h4>
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center justify-center gap-3 bg-[#fed001] text-black px-5 py-4 text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform rounded-sm w-full"
                   >
-                    <span>Open on itch.io</span>
+                    <span>{linkLabels(project.category, project.link).button}</span>
                     <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </>

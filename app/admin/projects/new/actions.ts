@@ -2,6 +2,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
+import { parseCategory } from "@/lib/category"
 import { uniqueProjectSlug } from "@/lib/slug"
 import { revalidatePath } from "next/cache"
 
@@ -19,6 +20,7 @@ export async function createProject(formData: FormData, content: string) {
       desc: formData.get("desc") as string,
       img: formData.get("img") as string,
       link: (formData.get("link") as string) || null,
+      category: parseCategory(formData.get("category")),
       content,
       featured: formData.get("featured") === "on",
       homeDisplay: formData.get("homeDisplay") === "on",
