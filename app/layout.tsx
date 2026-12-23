@@ -2,6 +2,7 @@ import { Bebas_Neue, Poppins } from 'next/font/google';
 import './globals.css';
 import { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
+import { SITE_URL } from '@/lib/site';
 import { Analytics } from '@vercel/analytics/next';
 
 const bebas = Bebas_Neue({
@@ -20,7 +21,7 @@ const poppins = Poppins({
 const FALLBACK = {
   title: "Zaini | Unity Gameplay Programmer & AI Systems Developer",
   description: "Specializing in Unity gameplay systems, advanced AI architectures, and technical design for immersive game experiences.",
-  siteUrl: "https://zaini-portfolio.vercel.app",
+  siteUrl: SITE_URL,
   ogImage: "/images/og-preview.png",
   twitterImage: "/images/og-preview.png",
   googleVerifyId: "US1DmiDdDrZhWUkQ97WVUru06GcRG23v7WQC1p1GZh8",
@@ -37,6 +38,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const googleVerifyId = meta?.googleVerifyId || FALLBACK.googleVerifyId
 
   return {
+    metadataBase: new URL(SITE_URL),
+    icons: {
+      icon: [
+        { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    manifest: "/site.webmanifest",
     title,
     description,
     verification: {
@@ -70,11 +80,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bebas.variable} ${poppins.variable} scroll-smooth`}>
-      <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      <link rel="shortcut icon" href="/favicon.ico" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-      <link rel="manifest" href="/site.webmanifest" />
       <body className="bg-primary text-white font-poppins">
         {children}
         <Analytics />

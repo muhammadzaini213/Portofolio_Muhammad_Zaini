@@ -45,8 +45,7 @@ const itemVariants = {
 export function Projects({ projects }: ProjectsProps) {
   // Hanya tampilkan yang homeDisplay: true, max 6
   const homeProjects = projects.filter((p) => p.homeDisplay).slice(0, 6);
-  const totalNonFeatured = projects.filter((p) => !p.featured).length;
-  const hasMore = totalNonFeatured > 6;
+  const hasMore = projects.length > homeProjects.length;
 
   return (
     <section id="work" className="max-w-7xl mx-auto px-6 pb-32">
@@ -86,7 +85,7 @@ export function Projects({ projects }: ProjectsProps) {
         viewport={{ once: true, margin: "-100px" }}
         className="grid grid-cols-1 md:grid-cols-2 gap-8"
       >
-        {homeProjects.map((p, i) => (
+        {homeProjects.map((p) => (
           <motion.div key={p.id} variants={itemVariants}>
             <Link
               href={`/projects/${p.slug}`}

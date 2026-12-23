@@ -57,7 +57,7 @@ model SiteMetadata {
   id              Int      @id @default(1)
   title           String   @default("Zaini | Unity Gameplay Programmer")
   description     String   @db.Text
-  siteUrl         String   @default("https://zaini-portfolio.vercel.app")
+  siteUrl         String   @default("https://zaini.web.id")
   ogImage         String   // Untuk LinkedIn & FB (1200x630)
   twitterImage    String   // Untuk Twitter (1200x600)
   whatsappImage   String   // Untuk WA/Preview Kecil (400x400)

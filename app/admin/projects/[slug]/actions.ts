@@ -25,7 +25,7 @@ export async function updateProject(
     const featured = formData.get("featured") === "on";
     const homeDisplay = formData.get("homeDisplay") === "on";
 
-    const project = await prisma.project.update({
+    await prisma.project.update({
       where: { id },
       data: {
         title,
@@ -39,11 +39,7 @@ export async function updateProject(
       },
     });
 
-    revalidatePath("/admin/projects");
-    revalidatePath("/admin/projects/[slug]", "page");
-    revalidatePath(`/projects/${project.slug}`);
-    revalidatePath("/projects");
-    revalidatePath("/");
+    revalidatePath("/", "layout");
 
     return {
       success: true,
@@ -66,9 +62,7 @@ export async function deleteProject(id: string): Promise<ActionResult> {
       where: { id },
     });
 
-    revalidatePath("/admin/projects");
-    revalidatePath("/projects");
-    revalidatePath("/");
+    revalidatePath("/", "layout");
 
     return {
       success: true,

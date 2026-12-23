@@ -4,8 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Metadata } from "next";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { Content } from "@/components/Content";
 
 export async function generateStaticParams() {
   const projects = await prisma.project.findMany({ select: { slug: true } });
@@ -27,7 +26,7 @@ export async function generateMetadata({
     openGraph: {
       title: project.title,
       description: project.desc,
-      url: `https://zaini-portofolio.vercel.app/projects/${project.slug}`,
+      url: `/projects/${project.slug}`,
       images: [{ url: project.img, width: 1200, height: 630, alt: project.title }],
       type: "article",
     },
@@ -94,10 +93,7 @@ export default async function ProjectDetail({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">
-          <article
-            className="md:col-span-2 prose-content"
-            dangerouslySetInnerHTML={{ __html: project.content }}
-          />
+          <Content content={project.content} className="md:col-span-2" />
           <aside className="space-y-8">
             <div className="sticky top-10">
               <h4 className="text-[#fed001] font-mono text-xs uppercase tracking-widest mb-3">Role</h4>
@@ -159,7 +155,7 @@ export default async function ProjectDetail({
           <div className="bg-white/5 p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h4 className="text-white font-bold mb-1">Like what you see?</h4>
-              <p className="text-white/40 text-sm">Let's build something together.</p>
+              <p className="text-white/40 text-sm">Let&apos;s build something together.</p>
             </div>
             <Link
               href="/#contact"

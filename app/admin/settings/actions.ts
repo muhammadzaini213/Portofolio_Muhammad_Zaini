@@ -26,7 +26,7 @@ export async function updateSiteConfig(formData: FormData) {
       profileImg: formData.get("profileImg") as string,
     },
   })
-  revalidatePath("/")
+  revalidatePath("/", "layout")
 }
 
 export async function updateProfile(formData: FormData) {
@@ -52,7 +52,7 @@ export async function updateProfile(formData: FormData) {
       portfolioPdf: (formData.get("portfolioPdf") as string) || null,
     },
   })
-  revalidatePath("/")
+  revalidatePath("/", "layout")
 }
 
 export async function updateSiteMetadata(formData: FormData) {
@@ -80,5 +80,5 @@ export async function updateSiteMetadata(formData: FormData) {
       googleVerifyId: (formData.get("googleVerifyId") as string) || null,
     },
   })
-  revalidatePath("/")
+  revalidatePath("/", "layout")
 }

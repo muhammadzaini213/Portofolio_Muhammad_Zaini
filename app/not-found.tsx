@@ -17,7 +17,6 @@ export default function NotFound() {
         </p>
 
         <div className="border border-white/10 bg-white/[0.02] p-6 mb-10 text-xs text-white/40 space-y-1">
-          <p><span className="text-accent">PATH</span> :: {"{requested_url}"}</p>
           <p><span className="text-accent">STATUS</span> :: 404 NOT FOUND</p>
           <p><span className="text-accent">ACTION</span> :: RETURN TO SAFE ZONE</p>
         </div>
