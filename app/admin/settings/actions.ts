@@ -1,10 +1,13 @@
 // app/admin/settings/actions.ts
 "use server"
 
+import { requireAdmin } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 
 export async function updateSiteConfig(formData: FormData) {
+  await requireAdmin()
+
   await prisma.siteConfig.upsert({
     where: { id: 1 },
     update: {
@@ -27,6 +30,8 @@ export async function updateSiteConfig(formData: FormData) {
 }
 
 export async function updateProfile(formData: FormData) {
+  await requireAdmin()
+
   await prisma.profile.upsert({
     where: { id: 1 },
     update: {
@@ -51,6 +56,8 @@ export async function updateProfile(formData: FormData) {
 }
 
 export async function updateSiteMetadata(formData: FormData) {
+  await requireAdmin()
+
   await prisma.siteMetadata.upsert({
     where: { id: 1 },
     update: {

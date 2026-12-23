@@ -1,11 +1,14 @@
 // app/admin/projects/new/actions.ts
 "use server"
 
+import { requireAdmin } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { uniqueProjectSlug } from "@/lib/slug"
 import { revalidatePath } from "next/cache"
 
 export async function createProject(formData: FormData, content: string) {
+  await requireAdmin()
+
   const title = formData.get("title") as string
   if (!title) throw new Error("Title wajib diisi.")
 
