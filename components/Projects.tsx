@@ -20,6 +20,10 @@ interface Project {
 }
 
 interface ProjectsProps {
+  id: string;
+  eyebrow: string;
+  title: string;
+  allHref?: string;
   projects: Project[];
 }
 
@@ -42,13 +46,15 @@ const itemVariants = {
   },
 };
 
-export function Projects({ projects }: ProjectsProps) {
+export function Projects({ id, eyebrow, title, projects, allHref = "/projects" }: ProjectsProps) {
   // Hanya tampilkan yang homeDisplay: true, max 6
   const homeProjects = projects.filter((p) => p.homeDisplay).slice(0, 6);
   const hasMore = projects.length > homeProjects.length;
 
+  if (projects.length === 0) return null;
+
   return (
-    <section id="work" className="max-w-7xl mx-auto px-6 pb-32">
+    <section id={id} className="max-w-7xl mx-auto px-6 pb-32">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -58,19 +64,19 @@ export function Projects({ projects }: ProjectsProps) {
       >
         <div>
           <h2 className="text-[#fed001] font-mono text-xs tracking-widest uppercase mb-2">
-            Archive
+            {eyebrow}
           </h2>
           <h1 className="text-4xl md:text-5xl font-black text-white">
-            Other Projects
+            {title}
           </h1>
         </div>
         <div className="flex flex-col md:items-end gap-3">
           {hasMore && (
             <Link
-              href="/projects"
+              href={allHref}
               className="inline-flex items-center gap-2 text-[#fed001] font-mono text-xs uppercase tracking-widest hover:gap-4 transition-all group"
             >
-              <span>View All Projects</span>
+              <span>View All</span>
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </Link>
           )}
@@ -133,10 +139,10 @@ export function Projects({ projects }: ProjectsProps) {
           className="mt-12 flex justify-center"
         >
           <Link
-            href="/projects"
+            href={allHref}
             className="group inline-flex items-center gap-3 border border-white/10 hover:border-[#fed001]/50 px-8 py-4 rounded-full text-white hover:text-[#fed001] font-mono text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#fed001]/5"
           >
-            <span>View All Projects</span>
+            <span>View All</span>
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>

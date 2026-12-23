@@ -49,7 +49,7 @@ export default async function ProjectsAdmin() {
               <tr key={p.id} className="border-b border-white/5 hover:bg-white/[0.02] transition-all">
                 <td className="p-4">
                   <p className="font-bold text-sm">{p.title}</p>
-                  <p className="text-[10px] text-white/30 font-mono mt-0.5">{p.slug}</p>
+                  <p className="text-[10px] text-white/30 font-mono mt-0.5">{p.category} / {p.slug}</p>
                 </td>
                 <td className="p-4 text-white/40 text-xs hidden md:table-cell">{p.role}</td>
                 <td className="p-4">

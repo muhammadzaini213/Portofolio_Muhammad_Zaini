@@ -20,13 +20,23 @@ export default async function Home() {
     }),
   ]);
 
+  const software = projects.filter((p) => p.category === 'software');
+  const games = projects.filter((p) => p.category !== 'software');
+
   return (
     <main className="bg-primary text-white">
       <Navbar />
       <Hero siteConfig={siteConfig} />
       <About siteConfig={siteConfig} profile={profile} />
       <Featured projects={projects} />
-      <Projects projects={projects} />
+      <Projects id="work" eyebrow="Archive" title="Other Projects" projects={games} />
+      <Projects
+        id="software"
+        eyebrow="Open Source & Tools"
+        title="Software"
+        projects={software}
+        allHref="/projects#software"
+      />
       <Articles articles={articles} />
       <Contacts profile={profile} />
       <Footer />

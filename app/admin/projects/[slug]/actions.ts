@@ -2,6 +2,7 @@
 
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { parseCategory } from "@/lib/category";
 import { revalidatePath } from "next/cache";
 
 export type ActionResult = {
@@ -33,6 +34,7 @@ export async function updateProject(
         desc,
         img,
         link,
+        category: parseCategory(formData.get("category")),
         content,
         featured,
         homeDisplay,

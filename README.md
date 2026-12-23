@@ -2,7 +2,7 @@
 
 # Zaini Portfolio
 
-**Personal portfolio and admin panel for a Unity game developer — projects, articles and site settings managed from one dashboard.**
+**Personal portfolio and admin panel for a Unity game and software developer — projects, articles and site settings managed from one dashboard.**
 
 </div>
 
@@ -25,7 +25,7 @@
 
 ## Features
 
-**Project showcase:** Projects store Markdown content, role, cover image and external link — featured and home-display flags control where each project appears.
+**Project showcase:** Projects store Markdown content, role, cover image and external link — featured and home-display flags control where each project appears. A category separates games from software.
 
 **Article publishing:** Articles have slug, summary, body, draft/publish toggle and timestamps — served at `/articles/[slug]`.
 
@@ -91,7 +91,7 @@ npx prisma db seed
 | Type | Content | Fields |
 |---|---|---|
 | `SiteConfig` | Singleton hero and about section | `heroTitle`, `heroSubtitle`, `aboutText`, `aboutSubtext`, `profileImg` |
-| `Project` | Portfolio project | `id`, `slug`, `title`, `role`, `desc`, `content`, `img`, `link`, `featured`, `homeDisplay`, `createdAt` |
+| `Project` | Portfolio project | `id`, `slug`, `title`, `role`, `desc`, `content`, `img`, `link`, `category`, `featured`, `homeDisplay`, `createdAt` |
 | `Article` | Blog article | `id`, `slug`, `title`, `desc`, `content`, `published`, `createdAt`, `updatedAt` |
 | `Profile` | Singleton contact links and CV files | `email`, `itchioUrl`, `githubUrl`, `linkedinUrl`, `cvPdfUrl`, `portfolioPdf` |
 | `SiteMetadata` | Singleton SEO and social preview settings | `title`, `description`, `siteUrl`, `ogImage`, `twitterImage`, `whatsappImage`, `googleVerifyId` |
@@ -142,6 +142,8 @@ Request → proxy.ts → utils/supabase/middleware.ts
 Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upload.ts`. The helper returns public URLs directly.
 
 ## Deployment
+
+> Upgrading an existing database to v1.1.0: run `prisma/software.sql` in the Supabase SQL editor **before** deploying. It adds the `category` column and the software projects, and can be run more than once.
 
 Deploy on Vercel and set the three environment variables in the project settings.
 

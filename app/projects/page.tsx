@@ -6,7 +6,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects | Zaini Portfolio",
-  description: "A complete archive of game development projects — bullet hells, deckbuilders, puzzle games, and more.",
+  description: "A complete archive of games and software — game jam entries, prototypes, Android apps, and desktop tools.",
 };
 
 export default async function ProjectsPage() {
@@ -16,6 +16,10 @@ export default async function ProjectsPage() {
 
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
+  const sections = [
+    { id: "games", title: "Games", items: rest.filter((p) => p.category !== "software") },
+    { id: "software", title: "Software", items: rest.filter((p) => p.category === "software") },
+  ].filter((section) => section.items.length > 0);
 
   return (
     <main className="min-h-screen bg-[#2d2d2d] text-white">
@@ -37,7 +41,7 @@ export default async function ProjectsPage() {
             All Projects
           </h1>
           <p className="text-white/60 text-base md:text-lg max-w-2xl leading-relaxed">
-            Every game, prototype, and experiment — from game jams to long-form builds.
+            Every game, app, and experiment — from game jams to open-source tools.
           </p>
         </header>
 
@@ -86,47 +90,49 @@ export default async function ProjectsPage() {
           </div>
         )}
 
-        {/* Rest */}
-        <div>
-          <div className="flex items-center gap-4 mb-8">
-            <span className="text-[#fed001] font-mono text-xs tracking-widest uppercase">All Work</span>
-            <div className="h-[1px] flex-1 bg-white/10" />
-            <span className="text-white/30 font-mono text-xs">{rest.length} projects</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {rest.map((p) => (
-              <Link
-                key={p.id}
-                href={`/projects/${p.slug}`}
-                className="group block bg-white/5 rounded-2xl overflow-hidden border border-white/5 hover:border-[#fed001]/50 transition-all duration-500 hover:-translate-y-1"
-              >
-                <div className="relative aspect-video overflow-hidden">
-                  <Image
-                    src={p.img}
-                    alt={p.title}
-                    fill
-                    unoptimized
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="bg-[#fed001] p-3 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      <ArrowUpRight size={20} className="text-black" />
+        {/* Games & software */}
+        {sections.map(({ id, title, items }) => (
+          <div key={id} id={id} className="mb-16 md:mb-24 scroll-mt-10">
+            <div className="flex items-center gap-4 mb-8">
+              <span className="text-[#fed001] font-mono text-xs tracking-widest uppercase">{title}</span>
+              <div className="h-[1px] flex-1 bg-white/10" />
+              <span className="text-white/30 font-mono text-xs">{items.length} {items.length === 1 ? "project" : "projects"}</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {items.map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/projects/${p.slug}`}
+                  className="group block bg-white/5 rounded-2xl overflow-hidden border border-white/5 hover:border-[#fed001]/50 transition-all duration-500 hover:-translate-y-1"
+                >
+                  <div className="relative aspect-video overflow-hidden">
+                    <Image
+                      src={p.img}
+                      alt={p.title}
+                      fill
+                      unoptimized
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <div className="bg-[#fed001] p-3 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <ArrowUpRight size={20} className="text-black" />
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-[#fed001] font-mono text-[10px] uppercase tracking-widest mb-1">{p.role}</p>
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#fed001] transition-colors">
-                    {p.title}
-                  </h3>
-                  {p.desc && (
-                    <p className="text-white/40 text-sm mt-2 line-clamp-2 leading-relaxed">{p.desc}</p>
-                  )}
-                </div>
-              </Link>
-            ))}
+                  <div className="p-6">
+                    <p className="text-[#fed001] font-mono text-[10px] uppercase tracking-widest mb-1">{p.role}</p>
+                    <h3 className="text-xl font-bold text-white group-hover:text-[#fed001] transition-colors">
+                      {p.title}
+                    </h3>
+                    {p.desc && (
+                      <p className="text-white/40 text-sm mt-2 line-clamp-2 leading-relaxed">{p.desc}</p>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </main>
   )
