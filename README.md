@@ -31,7 +31,7 @@
 
 **Admin panel:** `/admin` routes edit projects, articles and site settings — protected by Supabase JWT with `user.app_metadata.role === "admin"`.
 
-**Rich text editor:** TipTap editor stores content as Markdown in PostgreSQL — rendered on the public site with `react-markdown` and `remark-gfm`.
+**Rich text editor:** TipTap editor stores content as Markdown in PostgreSQL — HTML from the editor and Markdown are both rendered on the public site.
 
 **CV download:** Profile stores a CV PDF URL in Supabase Storage — `/api/cv/download` redirects to the direct file.
 
@@ -62,7 +62,6 @@ npx prisma db seed
 | `DATABASE_URL` | Yes | PostgreSQL connection string for Prisma |
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL for auth and storage |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Supabase anon key for client and server auth |
-| `NEXT_PUBLIC_SITE_URL` | No | Base URL used by the logout redirect |
 
 > Node.js 26 is set in `package.json` engines.
 
@@ -112,7 +111,8 @@ Portofolio_Muhammad_Zaini/
 │   ├── articles/                  # Public article list and detail
 │   ├── projects/                  # Public project list and detail
 │   ├── login/                     # Supabase login page
-│   ├── [...catchAll]/             # Not-found fallback route
+│   ├── not-found.tsx              # 404 page
+│   ├── sitemap.ts                 # Sitemap generated from the database
 │   └── layout.tsx                 # Fonts, metadata and analytics
 ├── components/                    # Public UI components
 │   └── admin/Editor.tsx           # TipTap Markdown editor
@@ -143,7 +143,7 @@ Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upl
 
 ## Deployment
 
-Deploy on Vercel and set the four environment variables in the project settings.
+Deploy on Vercel and set the three environment variables in the project settings.
 
 > `npm run build` runs `prisma generate && next build` — the Prisma client is generated before the Next.js build.
 

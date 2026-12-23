@@ -1,11 +1,12 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   images: {
-    domains: [
-      "github.com",
-      "user-attachments.githubusercontent.com"
+    remotePatterns: [
+      { protocol: "https", hostname: "github.com" },
+      { protocol: "https", hostname: "user-attachments.githubusercontent.com" },
     ],
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

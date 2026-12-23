@@ -47,9 +47,9 @@ export default function NewProjectPage() {
       await createProject(formData, content)
       router.push("/admin/projects")
       router.refresh()
-    } catch (err: any) {
+    } catch (err) {
       console.error(err)
-      alert(`Gagal menyimpan proyek: ${err?.message ?? "Unknown error"}`)
+      alert(`Gagal menyimpan proyek: ${err instanceof Error ? err.message : "Unknown error"}`)
       setIsSubmitting(false)
     }
   }

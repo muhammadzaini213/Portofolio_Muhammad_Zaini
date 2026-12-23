@@ -21,8 +21,7 @@ export async function createArticle(formData: FormData, content: string) {
     },
   })
 
-  revalidatePath("/admin/articles")
-  revalidatePath("/articles")
+  revalidatePath("/", "layout")
 }
 
 export async function updateArticle(id: string, formData: FormData, content: string) {
@@ -42,14 +41,10 @@ export async function updateArticle(id: string, formData: FormData, content: str
     },
   })
 
-  revalidatePath("/admin/articles")
-  revalidatePath("/articles")
-  revalidatePath(`/articles/${slug}`)
-  revalidatePath("/admin/articles/[id]", "page")
+  revalidatePath("/", "layout")
 }
 
 export async function deleteArticle(id: string) {
   await prisma.article.delete({ where: { id } })
-  revalidatePath("/admin/articles")
-  revalidatePath("/articles")
+  revalidatePath("/", "layout")
 }

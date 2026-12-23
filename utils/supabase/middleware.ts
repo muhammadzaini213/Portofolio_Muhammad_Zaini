@@ -67,20 +67,6 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Catch-all: rewrite unknown routes to not-found page
-  const validRoutes = ["/", "/projects", "/articles", "/login"];
-  const isDynamicRoute =
-    pathname.startsWith("/projects/") ||
-    pathname.startsWith("/articles/") ||
-    pathname.startsWith("/admin/") ||
-    pathname.startsWith("/api/");
-
-  if (!isAdminRoute && !isDynamicRoute && !validRoutes.includes(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/_not-found";
-    return NextResponse.rewrite(url);
-  }
-
   return supabaseResponse;
 }
 

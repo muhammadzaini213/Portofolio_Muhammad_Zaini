@@ -176,7 +176,7 @@ export default function EditProjectClient({ project }: { project: Project }) {
           >
             {coverUrl ? (
               <>
-                <img src={coverUrl} className="w-full h-full object-cover" />
+                <img src={coverUrl} alt="Preview" className="w-full h-full object-cover" />
               </>
             ) : (
               <div className="flex flex-col items-center gap-2 text-white/20">

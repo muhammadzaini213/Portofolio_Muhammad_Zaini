@@ -50,7 +50,7 @@ async function main() {
       title: "Zaini | Unity Gameplay Programmer",
       description:
         "Portfolio of Muhammad Zaini — Unity gameplay programmer specializing in AI systems, combat mechanics, and modular game architecture.",
-      siteUrl: "https://zaini-portfolio.vercel.app",
+      siteUrl: "https://zaini.web.id",
       ogImage: "/images/og-preview.png",
       twitterImage: "/images/og-preview.png",
       whatsappImage: "/images/og-preview.png",

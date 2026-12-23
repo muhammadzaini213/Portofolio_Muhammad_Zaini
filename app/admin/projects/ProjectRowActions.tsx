@@ -19,7 +19,8 @@ export default function ProjectRowActions({ id }: { id: string }) {
     }
     setIsDeleting(true)
     try {
-      await deleteProject(id)
+      const res = await deleteProject(id)
+      if (!res.success) throw new Error(res.message)
       router.refresh()
     } catch {
       alert("Gagal menghapus proyek.")

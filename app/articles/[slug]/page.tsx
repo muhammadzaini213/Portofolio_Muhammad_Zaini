@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { Metadata } from "next";
+import { Content } from "@/components/Content";
 
 export async function generateStaticParams() {
   const articles = await prisma.article.findMany({
@@ -15,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const article = await prisma.article.findUnique({ where: { slug } });
-  if (!article) return { title: "Article Not Found" };
+  if (!article || !article.published) return { title: "Article Not Found" };
 
   return {
     title: `${article.title} | Zaini Portfolio`,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: article.title,
       description: article.desc,
-      url: `https://zaini-portofolio.vercel.app/articles/${article.slug}`,
+      url: `/articles/${article.slug}`,
       images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: article.title }],
       type: "article",
     },
@@ -82,10 +83,7 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
           </div>
         </header>
 
-        <article
-          className="md:col-span-2 prose-content"
-          dangerouslySetInnerHTML={{ __html: article.content }}
-        />
+        <Content content={article.content} className="md:col-span-2" />
 
         <footer className="mt-16 pt-10 border-t border-white/10 max-w-3xl">
           <Link
