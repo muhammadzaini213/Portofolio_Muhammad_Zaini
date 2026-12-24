@@ -1,3 +1,4 @@
+import { PROJECT_ORDER } from "@/lib/order";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const projects = await prisma.project.findMany({
-    orderBy: { createdAt: "desc" },
+    orderBy: PROJECT_ORDER,
   });
 
   const featured = projects.filter((p) => p.featured);

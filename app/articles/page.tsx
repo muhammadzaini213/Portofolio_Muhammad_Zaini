@@ -1,3 +1,4 @@
+import { ARTICLE_ORDER } from "@/lib/order";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -5,7 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 export default async function ArticlesPage() {
   const articles = await prisma.article.findMany({
     where: { published: true },
-    orderBy: { createdAt: "desc" },
+    orderBy: ARTICLE_ORDER,
   });
 
   return (

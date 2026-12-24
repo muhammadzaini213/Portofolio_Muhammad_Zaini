@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Navbar } from '@/components/Navbar';
 import { Projects } from '@/components/Projects';
+import { ARTICLE_ORDER, PROJECT_ORDER } from '@/lib/order';
 import { prisma } from '@/lib/prisma';
 
 export default async function Home() {
@@ -13,10 +14,10 @@ export default async function Home() {
   const [siteConfig, profile, projects, articles] = await Promise.all([
     prisma.siteConfig.findUnique({ where: { id: 1 } }),
     prisma.profile.findUnique({ where: { id: 1 } }),
-    prisma.project.findMany({ orderBy: { createdAt: 'desc' } }),
+    prisma.project.findMany({ orderBy: PROJECT_ORDER }),
     prisma.article.findMany({
       where: { published: true },
-      orderBy: { createdAt: 'desc' },
+      orderBy: ARTICLE_ORDER,
     }),
   ]);
 

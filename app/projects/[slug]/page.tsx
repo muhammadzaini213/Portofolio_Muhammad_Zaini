@@ -1,3 +1,4 @@
+import { PROJECT_ORDER } from "@/lib/order";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export default async function ProjectDetail({
 
   const [project, allProjects] = await Promise.all([
     prisma.project.findUnique({ where: { slug } }),
-    prisma.project.findMany({ orderBy: { createdAt: "desc" }, select: { slug: true, title: true } }),
+    prisma.project.findMany({ orderBy: PROJECT_ORDER, select: { slug: true, title: true } }),
   ]);
 
   if (!project) return notFound();
