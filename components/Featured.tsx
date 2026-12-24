@@ -20,10 +20,11 @@ interface Project {
 }
 
 interface FeaturedProps {
+  title: string;
   projects: Project[];
 }
 
-export function Featured({ projects }: FeaturedProps) {
+export function Featured({ title, projects }: FeaturedProps) {
   const featured = projects.find((p) => p.featured);
 
   if (!featured) return null;
@@ -38,7 +39,7 @@ export function Featured({ projects }: FeaturedProps) {
     >
       <div className="flex items-center gap-4 mb-8">
         <h2 className="text-[#fed001] font-mono text-sm tracking-widest uppercase">
-          Featured Project
+          {title}
         </h2>
         <div className="h-[1px] flex-1 bg-white/10" />
       </div>

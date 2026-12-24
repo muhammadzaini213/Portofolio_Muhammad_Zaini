@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { motion } from "framer-motion";
+import { FeaturedArticle } from "./FeaturedArticle";
 
 interface Article {
   id: string;
@@ -11,6 +12,7 @@ interface Article {
   desc: string;
   content: string;
   published: boolean;
+  featured: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -20,7 +22,8 @@ interface ArticlesProps {
 }
 
 export function Articles({ articles }: ArticlesProps) {
-    const latestArticles = articles.slice(0, 4);
+    const featured = articles.find((a) => a.featured);
+    const latestArticles = articles.filter((a) => a !== featured).slice(0, 4);
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -69,7 +72,19 @@ export function Articles({ articles }: ArticlesProps) {
                 </Link>
             </motion.div>
 
-            {latestArticles.length === 0 ? (
+            {featured && (
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease: "easeOut" as const }}
+                    className="mb-12"
+                >
+                    <FeaturedArticle article={featured} />
+                </motion.div>
+            )}
+
+            {articles.length === 0 ? (
                 <p className="text-white/30 font-mono text-sm">No articles yet.</p>
             ) : (
                 <motion.div

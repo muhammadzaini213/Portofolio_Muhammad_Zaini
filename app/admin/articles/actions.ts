@@ -21,6 +21,7 @@ export async function createArticle(formData: FormData, content: string) {
       desc: formData.get("desc") as string,
       content,
       published: formData.get("published") === "on",
+      featured: formData.get("featured") === "on",
     },
   })
 
@@ -43,6 +44,7 @@ export async function updateArticle(id: string, formData: FormData, content: str
       desc: formData.get("desc") as string,
       content,
       published: formData.get("published") === "on",
+      featured: formData.get("featured") === "on",
     },
   })
 

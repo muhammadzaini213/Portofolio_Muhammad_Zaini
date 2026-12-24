@@ -1,5 +1,6 @@
 import { ARTICLE_ORDER } from "@/lib/order";
 import { prisma } from "@/lib/prisma";
+import { FeaturedArticle } from "@/components/FeaturedArticle";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -8,6 +9,9 @@ export default async function ArticlesPage() {
     where: { published: true },
     orderBy: ARTICLE_ORDER,
   });
+
+  const featured = articles.filter((a) => a.featured);
+  const rest = articles.filter((a) => !a.featured);
 
   return (
     <main className="min-h-screen bg-[#2d2d2d] text-white">
@@ -34,11 +38,17 @@ export default async function ArticlesPage() {
           </p>
         </header>
 
+        {featured.length > 0 && (
+          <div className="grid gap-6 mb-8 md:mb-12">
+            {featured.map((a) => <FeaturedArticle key={a.id} article={a} />)}
+          </div>
+        )}
+
         <div className="grid gap-0">
           {articles.length === 0 && (
             <p className="text-white/30 font-mono text-sm">No articles published yet.</p>
           )}
-          {articles.map((a) => (
+          {rest.map((a) => (
             <Link 
               key={a.id} 
               href={`/articles/${a.slug}`} 

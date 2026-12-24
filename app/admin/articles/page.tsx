@@ -76,6 +76,9 @@ function toRow(a: Article) {
           >
             {a.published ? "● Published" : "○ Draft"}
           </span>
+          {a.featured && (
+            <span className="block mt-1 text-[9px] uppercase tracking-wider font-bold text-accent">★ Featured</span>
+          )}
         </td>
         <td className="p-4 text-white/30 text-[10px] hidden lg:table-cell">
           {formatDistanceToNow(new Date(a.updatedAt), { addSuffix: true })}
