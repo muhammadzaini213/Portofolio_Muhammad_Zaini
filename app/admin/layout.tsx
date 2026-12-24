@@ -24,8 +24,8 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="flex min-h-screen bg-[#0a0a0a] text-white">
-      <aside className="w-64 border-r border-white/10 p-6 flex flex-col bg-[#0d0d0d]">
+    <div className="flex h-dvh bg-[#0a0a0a] text-white">
+      <aside className="w-64 overflow-y-auto border-r border-white/10 p-6 flex flex-col bg-[#0d0d0d]">
         <div className="mb-10">
           <h2 className="text-accent font-mono text-[10px] tracking-[0.3em] uppercase mb-1">
             System Control

@@ -28,6 +28,7 @@ model Project {
   img         String
   link        String?
   category    String   @default("game") // "game" | "software"
+  position    Int      @default(0) // urutan manual per kategori, lihat lib/order.ts
   featured    Boolean  @default(false)
   homeDisplay Boolean  @default(false)
   createdAt   DateTime @default(now())
@@ -39,6 +40,7 @@ model Article {
   title     String
   desc      String   @db.Text
   content   String   @db.Text
+  position  Int      @default(0) // urutan manual, lihat lib/order.ts
   published Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
