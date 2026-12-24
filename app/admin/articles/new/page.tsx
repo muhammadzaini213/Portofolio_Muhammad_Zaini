@@ -79,12 +79,19 @@ export default function NewArticlePage() {
         </div>
 
         {/* Publish flag */}
-        <div className="flex items-center gap-8 p-6 bg-white/[0.02] border border-white/10">
+        <div className="flex flex-wrap items-center gap-8 p-6 bg-white/[0.02] border border-white/10">
           <label className="flex items-center gap-3 cursor-pointer group">
             <input type="checkbox" name="published" defaultChecked className="w-4 h-4 accent-accent" />
             <div>
               <span className="text-[10px] text-white/40 group-hover:text-white transition-colors uppercase font-bold tracking-widest block">Publish_Immediately</span>
               <span className="text-[9px] text-white/20">Uncheck to save as draft</span>
+            </div>
+          </label>
+          <label className="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" name="featured" className="w-4 h-4 accent-accent" />
+            <div>
+              <span className="text-[10px] text-white/40 group-hover:text-white transition-colors uppercase font-bold tracking-widest block">Mark_as_Featured</span>
+              <span className="text-[9px] text-white/20">Shown on top, once published</span>
             </div>
           </label>
         </div>

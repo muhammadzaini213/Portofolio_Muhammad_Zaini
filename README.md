@@ -31,6 +31,8 @@
 
 **Admin panel:** `/admin` routes edit projects, articles and site settings — protected by Supabase JWT with `user.app_metadata.role === "admin"`.
 
+**Featured entries:** Games, software and articles each have their own featured card — the first one marked in the admin panel shows on the home page.
+
 **Drag and drop order:** Games, software and articles are sorted by dragging rows in the admin panel, or with the arrow keys — the public pages follow the same order.
 
 **Rich text editor:** TipTap editor stores content as Markdown in PostgreSQL — HTML from the editor and Markdown are both rendered on the public site.
@@ -94,7 +96,7 @@ npx prisma db seed
 |---|---|---|
 | `SiteConfig` | Singleton hero and about section | `heroTitle`, `heroSubtitle`, `aboutText`, `aboutSubtext`, `profileImg` |
 | `Project` | Portfolio project | `id`, `slug`, `title`, `role`, `desc`, `content`, `img`, `link`, `category`, `position`, `featured`, `homeDisplay`, `createdAt` |
-| `Article` | Blog article | `id`, `slug`, `title`, `desc`, `content`, `position`, `published`, `createdAt`, `updatedAt` |
+| `Article` | Blog article | `id`, `slug`, `title`, `desc`, `content`, `position`, `published`, `featured`, `createdAt`, `updatedAt` |
 | `Profile` | Singleton contact links and CV files | `email`, `itchioUrl`, `githubUrl`, `linkedinUrl`, `cvPdfUrl`, `portfolioPdf` |
 | `SiteMetadata` | Singleton SEO and social preview settings | `title`, `description`, `siteUrl`, `ogImage`, `twitterImage`, `whatsappImage`, `googleVerifyId` |
 
@@ -148,6 +150,8 @@ Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upl
 > Upgrading an existing database to v1.1.0: run `prisma/software.sql` in the Supabase SQL editor **before** deploying. It adds the `category` column and the software projects, and can be run more than once.
 >
 > Upgrading to v1.2.0: run `prisma/ordering.sql` the same way. It adds the `position` columns.
+>
+> Upgrading to v1.3.0: run `prisma/featured-articles.sql` the same way. It adds the `featured` column for articles.
 
 Deploy on Vercel and set the three environment variables in the project settings.
 

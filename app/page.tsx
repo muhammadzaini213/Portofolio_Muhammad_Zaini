@@ -29,15 +29,17 @@ export default async function Home() {
       <Navbar />
       <Hero siteConfig={siteConfig} />
       <About siteConfig={siteConfig} profile={profile} />
-      <Featured projects={projects} />
+      <Featured title="Featured Project" projects={games} />
       <Projects id="work" eyebrow="Archive" title="Other Projects" projects={games} />
-      <Projects
-        id="software"
-        eyebrow="Open Source & Tools"
-        title="Software"
-        projects={software}
-        allHref="/projects#software"
-      />
+      <div id="software">
+        <Featured title="Featured Software" projects={software} />
+        <Projects
+          eyebrow="Open Source & Tools"
+          title="Software"
+          projects={software}
+          allHref="/projects#software"
+        />
+      </div>
       <Articles articles={articles} />
       <Contacts profile={profile} />
       <Footer />

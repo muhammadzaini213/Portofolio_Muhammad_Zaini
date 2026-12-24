@@ -20,7 +20,7 @@ interface Project {
 }
 
 interface ProjectsProps {
-  id: string;
+  id?: string;
   eyebrow: string;
   title: string;
   allHref?: string;
