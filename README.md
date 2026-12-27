@@ -128,7 +128,7 @@ Portofolio_Muhammad_Zaini/
 ├── lib/                           # Prisma client, slug and upload helpers
 ├── utils/supabase/                # Browser, server and middleware clients
 ├── prisma/                        # Schema and seed file
-├── public/images/                 # Project, article and preview images
+├── public/images/                 # Project, article, certificate and preview images
 ├── proxy.ts                       # Re-exports Supabase middleware
 └── next.config.ts                 # Image domains configuration
 ```
@@ -159,6 +159,8 @@ Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upl
 > Upgrading to v1.3.0: run `prisma/featured-articles.sql` the same way. It adds the `featured` column for articles.
 >
 > Upgrading to v1.4.0: run `prisma/certificates.sql` the same way. It adds the `Certificate` table and the first ten certificates.
+>
+> Upgrading to v1.4.1: run `prisma/certificate-images.sql` the same way. It adds the images of those certificates.
 
 Deploy on Vercel and set the three environment variables in the project settings.
 

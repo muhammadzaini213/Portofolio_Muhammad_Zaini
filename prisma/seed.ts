@@ -105,7 +105,7 @@ async function main() {
   }
 
   // Software projects dan sertifikat: SQL yang sama dengan yang dipakai untuk database live
-  for (const file of ["software.sql", "certificates.sql"]) {
+  for (const file of ["software.sql", "certificates.sql", "certificate-images.sql"]) {
     const sql = readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
     for (const statement of sql.split(/;\s*\n/).filter((s) => s.trim())) {
       await prisma.$executeRawUnsafe(statement);
