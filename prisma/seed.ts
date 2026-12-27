@@ -104,10 +104,12 @@ async function main() {
     });
   }
 
-  // Software projects: SQL yang sama dengan yang dipakai untuk database live
-  const softwareSql = readFileSync(new URL("./software.sql", import.meta.url), "utf8");
-  for (const statement of softwareSql.split(/;\s*\n/).filter((s) => s.trim())) {
-    await prisma.$executeRawUnsafe(statement);
+  // Software projects dan sertifikat: SQL yang sama dengan yang dipakai untuk database live
+  for (const file of ["software.sql", "certificates.sql"]) {
+    const sql = readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
+    for (const statement of sql.split(/;\s*\n/).filter((s) => s.trim())) {
+      await prisma.$executeRawUnsafe(statement);
+    }
   }
 
   // ── Articles ─────────────────────────────────────────────────────────────────

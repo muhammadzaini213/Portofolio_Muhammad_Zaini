@@ -47,6 +47,21 @@ model Article {
   updatedAt DateTime @updatedAt
 }
 
+model Certificate {
+  id           String   @id @default(cuid())
+  title        String
+  issuer       String
+  category     String   @default("game") // lihat CERTIFICATE_CATEGORIES di lib/certificate.ts
+  issued       String // bulan terbit, "YYYY-MM"
+  expires      String? // bulan kedaluwarsa, "YYYY-MM"
+  credentialId String?
+  url          String? // halaman verifikasi dari penerbit
+  img          String?
+  position     Int      @default(0) // urutan manual, lihat lib/order.ts
+  homeDisplay  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
 model Profile {
   id           Int     @id @default(1)
   email        String  @default("gamerlemah15@gmail.com")

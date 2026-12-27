@@ -15,3 +15,10 @@ export const ARTICLE_ORDER: Prisma.ArticleOrderByWithRelationInput[] = [
   { position: "asc" },
   { createdAt: "desc" },
 ]
+
+/** Urutan sertifikat di seluruh situs. */
+export const CERTIFICATE_ORDER: Prisma.CertificateOrderByWithRelationInput[] = [
+  { position: "asc" },
+  { issued: "desc" },
+  { createdAt: "desc" },
+]

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 
-export function Navbar() {
+export function Navbar({ hasCertificates }: { hasCertificates: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -26,6 +26,7 @@ export function Navbar() {
     { name: "About", href: "#about" },
     { name: "Projects", href: "#work" },
     { name: "Software", href: "#software" },
+    ...(hasCertificates ? [{ name: "Certificates", href: "#certificates" }] : []),
     { name: "Articles", href: "#articles" },
     { name: "Contact", href: "#contact" },
   ];
@@ -65,7 +66,7 @@ export function Navbar() {
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex gap-10">
+          <div className="hidden md:flex gap-5 lg:gap-10">
             {navLinks.map((link) => (
               <a
                 key={link.name}
