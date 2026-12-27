@@ -23,7 +23,7 @@ Next.js 16 App Router portfolio site for a game developer, deployed on Vercel. I
 - `utils/supabase/` — Supabase client (browser), server client, and middleware
 - `prisma/` — schema + seed file
 
-**Data models** (Prisma): `SiteConfig`, `Project`, `Article`, `Profile`, `SiteMetadata` — all singleton rows except Project and Article.
+**Data models** (Prisma): `SiteConfig`, `Project`, `Article`, `Certificate`, `Profile`, `SiteMetadata` — all singleton rows except Project, Article and Certificate.
 
 ## Middleware
 

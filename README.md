@@ -29,11 +29,13 @@
 
 **Article publishing:** Articles have slug, summary, body, draft/publish toggle and timestamps — served at `/articles/[slug]`.
 
-**Admin panel:** `/admin` routes edit projects, articles and site settings — protected by Supabase JWT with `user.app_metadata.role === "admin"`.
+**Certificates:** Each certificate has an issuer, dates, credential ID, verify link and optional image — listed with category filters at `/certificates`, with up to six chosen for the home page.
+
+**Admin panel:** `/admin` routes edit projects, articles, certificates and site settings — protected by Supabase JWT with `user.app_metadata.role === "admin"`.
 
 **Featured entries:** Games, software and articles each have their own featured card — the first one marked in the admin panel shows on the home page.
 
-**Drag and drop order:** Games, software and articles are sorted by dragging rows in the admin panel, or with the arrow keys — the public pages follow the same order.
+**Drag and drop order:** Games, software, articles and certificates are sorted by dragging rows in the admin panel, or with the arrow keys — the public pages follow the same order.
 
 **Rich text editor:** TipTap editor stores content as Markdown in PostgreSQL — HTML from the editor and Markdown are both rendered on the public site.
 
@@ -97,6 +99,7 @@ npx prisma db seed
 | `SiteConfig` | Singleton hero and about section | `heroTitle`, `heroSubtitle`, `aboutText`, `aboutSubtext`, `profileImg` |
 | `Project` | Portfolio project | `id`, `slug`, `title`, `role`, `desc`, `content`, `img`, `link`, `category`, `position`, `featured`, `homeDisplay`, `createdAt` |
 | `Article` | Blog article | `id`, `slug`, `title`, `desc`, `content`, `position`, `published`, `featured`, `createdAt`, `updatedAt` |
+| `Certificate` | Course or event certificate | `id`, `title`, `issuer`, `category`, `issued`, `expires`, `credentialId`, `url`, `img`, `position`, `homeDisplay`, `createdAt` |
 | `Profile` | Singleton contact links and CV files | `email`, `itchioUrl`, `githubUrl`, `linkedinUrl`, `cvPdfUrl`, `portfolioPdf` |
 | `SiteMetadata` | Singleton SEO and social preview settings | `title`, `description`, `siteUrl`, `ogImage`, `twitterImage`, `whatsappImage`, `googleVerifyId` |
 
@@ -110,9 +113,11 @@ Portofolio_Muhammad_Zaini/
 │   ├── admin/                     # Protected admin panel
 │   │   ├── projects/              # Project list, create and edit
 │   │   ├── articles/              # Article list, create and edit
+│   │   ├── certificates/          # Certificate list, create and edit
 │   │   └── settings/              # Site, profile and metadata forms
 │   ├── api/                       # Auth logout and CV download routes
 │   ├── articles/                  # Public article list and detail
+│   ├── certificates/              # Public certificate list
 │   ├── projects/                  # Public project list and detail
 │   ├── login/                     # Supabase login page
 │   ├── not-found.tsx              # 404 page
@@ -152,6 +157,8 @@ Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upl
 > Upgrading to v1.2.0: run `prisma/ordering.sql` the same way. It adds the `position` columns.
 >
 > Upgrading to v1.3.0: run `prisma/featured-articles.sql` the same way. It adds the `featured` column for articles.
+>
+> Upgrading to v1.4.0: run `prisma/certificates.sql` the same way. It adds the `Certificate` table and the first ten certificates.
 
 Deploy on Vercel and set the three environment variables in the project settings.
 

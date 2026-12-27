@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL, priority: 1 },
     { url: `${SITE_URL}/projects`, priority: 0.8 },
     { url: `${SITE_URL}/articles`, priority: 0.8 },
+    { url: `${SITE_URL}/certificates`, priority: 0.8 },
     ...projects.map((p) => ({ url: `${SITE_URL}/projects/${p.slug}`, priority: 0.7 })),
     ...articles.map((a) => ({
       url: `${SITE_URL}/articles/${a.slug}`,

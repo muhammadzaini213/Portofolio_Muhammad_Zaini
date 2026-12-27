@@ -115,6 +115,7 @@ export default async function AdminDashboard() {
           {[
             { href: "/admin/projects/new", label: "+ New_Project" },
             { href: "/admin/articles/new", label: "+ New_Article" },
+            { href: "/admin/certificates/new", label: "+ New_Certificate" },
             { href: "/admin/settings", label: "⚙ Site_Settings" },
           ].map((a) => (
             <Link
