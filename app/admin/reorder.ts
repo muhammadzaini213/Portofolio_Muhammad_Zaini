@@ -45,3 +45,15 @@ export async function reorderCertificates(ids: string[]): Promise<Result> {
   await requireAdmin()
   return savePositions(Prisma.sql`"Certificate"`, ids)
 }
+
+/** Simpan urutan tempat di bagian experience: posisi mengikuti urutan id. */
+export async function reorderExperience(ids: string[]): Promise<Result> {
+  await requireAdmin()
+  return savePositions(Prisma.sql`"Experience"`, ids)
+}
+
+/** Simpan urutan pendidikan: posisi mengikuti urutan id. */
+export async function reorderEducation(ids: string[]): Promise<Result> {
+  await requireAdmin()
+  return savePositions(Prisma.sql`"Education"`, ids)
+}

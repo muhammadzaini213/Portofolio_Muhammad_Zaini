@@ -1,3 +1,4 @@
+import { adminListHref, CATEGORIES } from "@/lib/category";
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -40,9 +41,11 @@ export default async function AdminLayout({
             <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> DASHBOARD
           </Link>
 
-          <Link href="/admin/projects" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> PROJECTS_DB
-          </Link>
+          {CATEGORIES.map((c) => (
+            <Link key={c.id} href={adminListHref(c.id)} className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> {c.title.toUpperCase()}
+            </Link>
+          ))}
 
           <Link href="/admin/articles" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
             <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> ARTICLES_LOG
@@ -50,6 +53,14 @@ export default async function AdminLayout({
 
           <Link href="/admin/certificates" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
             <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> CERTIFICATES
+          </Link>
+
+          <Link href="/admin/experience" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> EXPERIENCE
+          </Link>
+
+          <Link href="/admin/education" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> EDUCATION
           </Link>
 
           <Link href="/admin/settings" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">

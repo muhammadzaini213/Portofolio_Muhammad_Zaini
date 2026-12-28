@@ -1,3 +1,4 @@
+import { groupByCategory } from "@/lib/category";
 import { PROJECT_ORDER } from "@/lib/order";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects | Zaini Portfolio",
-  description: "A complete archive of games and software — game jam entries, prototypes, Android apps, and desktop tools.",
+  description: "A complete archive of games, software and websites — game jam entries, prototypes, Android apps, and desktop tools.",
 };
 
 export default async function ProjectsPage() {
@@ -15,12 +16,7 @@ export default async function ProjectsPage() {
     orderBy: PROJECT_ORDER,
   });
 
-  const games = projects.filter((p) => p.category !== "software");
-  const software = projects.filter((p) => p.category === "software");
-  const sections = [
-    { id: "games", title: "Games", items: games },
-    { id: "software", title: "Software", items: software },
-  ]
+  const sections = groupByCategory(projects)
     .filter((section) => section.items.length > 0)
     .map(({ items, ...section }) => ({
       ...section,
@@ -48,11 +44,11 @@ export default async function ProjectsPage() {
             All Projects
           </h1>
           <p className="text-white/60 text-base md:text-lg max-w-2xl leading-relaxed">
-            Every game, app, and experiment — from game jams to open-source tools.
+            Every game, app, website, and experiment — from game jams to open-source tools.
           </p>
         </header>
 
-        {/* Games & software */}
+        {/* Satu bagian per kategori */}
         {sections.map(({ id, title, featured, rest }) => (
           <div key={id} id={id} className="scroll-mt-10">
             {featured.length > 0 && (

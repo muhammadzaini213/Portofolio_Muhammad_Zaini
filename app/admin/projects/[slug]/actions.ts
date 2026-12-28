@@ -56,6 +56,41 @@ export async function updateProject(
   }
 }
 
+export type ProjectFlagName = "featured" | "homeDisplay";
+
+/** Ubah satu centang dari daftar project. */
+export async function setProjectFlag(
+  id: string,
+  flag: ProjectFlagName,
+  value: boolean
+): Promise<ActionResult> {
+  await requireAdmin();
+
+  if ((flag !== "featured" && flag !== "homeDisplay") || typeof value !== "boolean") {
+    return { success: false, message: "Unknown flag" };
+  }
+
+  try {
+    await prisma.project.update({
+      where: { id },
+      data: flag === "featured" ? { featured: value } : { homeDisplay: value },
+    });
+
+    revalidatePath("/", "layout");
+
+    return {
+      success: true,
+    };
+  } catch (err) {
+    console.error(err);
+
+    return {
+      success: false,
+      message: "Failed to update project",
+    };
+  }
+}
+
 export async function deleteProject(id: string): Promise<ActionResult> {
   await requireAdmin();
 

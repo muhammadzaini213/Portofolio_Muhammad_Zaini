@@ -27,7 +27,7 @@ model Project {
   content     String   @db.Text // Markdown detail proyek
   img         String
   link        String?
-  category    String   @default("game") // "game" | "software"
+  category    String   @default("game") // lihat CATEGORIES di lib/category.ts
   position    Int      @default(0) // urutan manual per kategori, lihat lib/order.ts
   featured    Boolean  @default(false)
   homeDisplay Boolean  @default(false)
@@ -60,6 +60,44 @@ model Certificate {
   position     Int      @default(0) // urutan manual, lihat lib/order.ts
   homeDisplay  Boolean  @default(false)
   createdAt    DateTime @default(now())
+}
+
+model Experience {
+  id           String           @id @default(cuid())
+  organization String
+  location     String?
+  url          String?
+  img          String? // logo
+  position     Int              @default(0) // urutan manual, lihat lib/order.ts
+  createdAt    DateTime         @default(now())
+  roles        ExperienceRole[]
+}
+
+/// Satu tahap jabatan di sebuah tempat
+model ExperienceRole {
+  id           String     @id @default(cuid())
+  experienceId String
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  title        String
+  type         String? // misalnya "Internship"
+  start        String // "YYYY-MM"
+  end          String? // "YYYY-MM", kosong = masih berjalan
+  desc         String?    @db.Text
+
+  @@index([experienceId])
+}
+
+model Education {
+  id        String   @id @default(cuid())
+  school    String
+  degree    String?
+  start     String // "YYYY-MM"
+  end       String? // "YYYY-MM", kosong = masih berjalan
+  desc      String?  @db.Text
+  url       String?
+  img       String? // logo
+  position  Int      @default(0) // urutan manual, lihat lib/order.ts
+  createdAt DateTime @default(now())
 }
 
 model Profile {

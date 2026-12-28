@@ -1,5 +1,6 @@
 "use client";
 
+import { adminListHref, CATEGORIES, parseCategory } from "@/lib/category";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -81,7 +82,7 @@ export default function EditProjectClient({ project }: { project: Project }) {
       }
 
       router.refresh();
-      router.push("/admin/projects");
+      router.push(adminListHref(parseCategory(formData.get("category"))));
     } catch (err) {
       console.error(err);
       alert("Terjadi kesalahan saat menyimpan.");
@@ -106,7 +107,7 @@ export default function EditProjectClient({ project }: { project: Project }) {
         return;
       }
 
-      router.push("/admin/projects");
+      router.push(adminListHref(project.category));
       router.refresh();
     } catch (err) {
       console.error(err);
@@ -119,7 +120,7 @@ export default function EditProjectClient({ project }: { project: Project }) {
   return (
     <div className="max-w-5xl font-mono">
       <Link
-        href="/admin/projects"
+        href={adminListHref(project.category)}
         className="flex items-center gap-2 text-white/40 hover:text-accent mb-6 text-xs uppercase tracking-widest"
       >
         <ChevronLeft size={14} /> BACK_TO_LOG
@@ -225,8 +226,9 @@ export default function EditProjectClient({ project }: { project: Project }) {
             <div className="space-y-2">
               <label htmlFor="category" className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Category</label>
               <select id="category" name="category" defaultValue={project.category} className="w-full bg-[#1a1a1a] border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all">
-                <option value="game">Game</option>
-                <option value="software">Software</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.id} value={c.id}>{c.label}</option>
+                ))}
               </select>
             </div>
             <div className="space-y-2">
