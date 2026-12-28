@@ -4,6 +4,7 @@ export const CERTIFICATE_CATEGORIES = [
   { id: "game", label: "Game Development" },
   { id: "software", label: "Software" },
   { id: "academic", label: "Academic" },
+  { id: "project-manager", label: "Project Manager"}
 ] as const
 
 /** Format bulan yang dipakai di database dan <input type="month">: "2026-10". */
