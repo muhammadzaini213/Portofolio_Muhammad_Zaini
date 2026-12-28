@@ -22,3 +22,21 @@ export const CERTIFICATE_ORDER: Prisma.CertificateOrderByWithRelationInput[] = [
   { issued: "desc" },
   { createdAt: "desc" },
 ]
+
+/** Urutan tempat di bagian experience. */
+export const EXPERIENCE_ORDER: Prisma.ExperienceOrderByWithRelationInput[] = [
+  { position: "asc" },
+  { createdAt: "desc" },
+]
+
+/** Urutan tahap jabatan di satu tempat: selalu yang terbaru di atas. */
+export const ROLE_ORDER: Prisma.ExperienceRoleOrderByWithRelationInput[] = [
+  { start: "desc" },
+  { id: "asc" },
+]
+
+/** Urutan pendidikan. */
+export const EDUCATION_ORDER: Prisma.EducationOrderByWithRelationInput[] = [
+  { position: "asc" },
+  { start: "desc" },
+]

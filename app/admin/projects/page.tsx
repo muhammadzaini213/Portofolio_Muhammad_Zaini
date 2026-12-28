@@ -1,28 +1,29 @@
 // app/admin/projects/page.tsx
 import type { Project } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
+import { groupByCategory } from "@/lib/category"
 import { PROJECT_ORDER } from "@/lib/order"
 import Link from "next/link"
 import SortableTable from "@/components/admin/SortableTable"
 import { reorderProjects } from "../reorder"
+import ProjectFlag from "./ProjectFlag"
 import ProjectRowActions from "./ProjectRowActions"
 
-const HEAD = (
-  <>
-    <th className="p-4">Title</th>
-    <th className="p-4 hidden md:table-cell">Role</th>
-    <th className="p-4">Status</th>
-    <th className="p-4 hidden lg:table-cell">Flags</th>
-    <th className="p-4">Action</th>
-  </>
-)
+function Head({ items }: { items: Project[] }) {
+  return (
+    <>
+      <th className="p-4">Title</th>
+      <th className="p-4 hidden lg:table-cell">Role</th>
+      <th className="p-4">Featured / {items.filter((p) => p.featured).length}</th>
+      <th className="p-4">Front page / {items.filter((p) => p.homeDisplay).length}</th>
+      <th className="p-4">Action</th>
+    </>
+  )
+}
 
 export default async function ProjectsAdmin() {
   const projects = await prisma.project.findMany({ orderBy: PROJECT_ORDER })
-  const groups = [
-    { title: "Games", items: projects.filter((p) => p.category !== "software") },
-    { title: "Software", items: projects.filter((p) => p.category === "software") },
-  ].filter((group) => group.items.length > 0)
+  const groups = groupByCategory(projects).filter((group) => group.items.length > 0)
 
   return (
     <div className="font-mono max-w-5xl">
@@ -49,7 +50,7 @@ export default async function ProjectsAdmin() {
         </p>
       )}
       {groups.map(({ title, items }) => (
-        <SortableTable key={title} title={title} head={HEAD} rows={items.map(toRow)} onReorder={reorderProjects} />
+        <SortableTable key={title} title={title} head={<Head items={items} />} rows={items.map(toRow)} onReorder={reorderProjects} />
       ))}
     </div>
   )
@@ -65,23 +66,12 @@ function toRow(p: Project) {
           <p className="font-bold text-sm">{p.title}</p>
           <p className="text-[10px] text-white/30 font-mono mt-0.5">{p.category} / {p.slug}</p>
         </td>
-        <td className="p-4 text-white/40 text-xs hidden md:table-cell">{p.role}</td>
+        <td className="p-4 text-white/40 text-xs hidden lg:table-cell">{p.role}</td>
         <td className="p-4">
-          {p.featured ? (
-            <span className="text-[9px] uppercase tracking-wider font-bold text-accent">★ Featured</span>
-          ) : (
-            <span className="text-[9px] uppercase tracking-wider font-bold text-white/20">— Standard</span>
-          )}
+          <ProjectFlag id={p.id} flag="featured" checked={p.featured} label={`Featured: ${p.title}`} />
         </td>
-        <td className="p-4 hidden lg:table-cell">
-          <div className="flex flex-col gap-0.5">
-            {p.homeDisplay && (
-              <span className="text-[8px] text-green-400/70 uppercase tracking-wider">● Frontpage</span>
-            )}
-            {!p.homeDisplay && (
-              <span className="text-[8px] text-white/20 uppercase tracking-wider">○ Hidden</span>
-            )}
-          </div>
+        <td className="p-4">
+          <ProjectFlag id={p.id} flag="homeDisplay" checked={p.homeDisplay} label={`Front page: ${p.title}`} />
         </td>
         <td className="p-4">
           <ProjectRowActions id={p.id} />

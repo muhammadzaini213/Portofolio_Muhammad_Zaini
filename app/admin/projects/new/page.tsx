@@ -1,5 +1,6 @@
 "use client"
 
+import { CATEGORIES } from "@/lib/category"
 import { useState, useRef } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
@@ -105,8 +106,9 @@ export default function NewProjectPage() {
             <div className="space-y-2">
               <label htmlFor="category" className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Category</label>
               <select id="category" name="category" defaultValue="game" className="w-full bg-[#1a1a1a] border border-white/10 p-4 text-sm focus:border-accent outline-none transition-all">
-                <option value="game">Game</option>
-                <option value="software">Software</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.id} value={c.id}>{c.label}</option>
+                ))}
               </select>
             </div>
             <div className="space-y-2">

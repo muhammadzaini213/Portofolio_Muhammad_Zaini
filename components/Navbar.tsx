@@ -5,7 +5,14 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 
-export function Navbar({ hasCertificates }: { hasCertificates: boolean }) {
+interface NavbarProps {
+  hasExperience: boolean;
+  hasEducation: boolean;
+  hasWebsites: boolean;
+  hasCertificates: boolean;
+}
+
+export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificates }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -24,8 +31,11 @@ export function Navbar({ hasCertificates }: { hasCertificates: boolean }) {
 
   const navLinks = [
     { name: "About", href: "#about" },
-    { name: "Projects", href: "#work" },
+    ...(hasExperience ? [{ name: "Experience", href: "#experience" }] : []),
+    ...(hasEducation ? [{ name: "Education", href: "#education" }] : []),
+    { name: "Games", href: "#work" },
     { name: "Software", href: "#software" },
+    ...(hasWebsites ? [{ name: "Websites", href: "#websites" }] : []),
     ...(hasCertificates ? [{ name: "Certificates", href: "#certificates" }] : []),
     { name: "Articles", href: "#articles" },
     { name: "Contact", href: "#contact" },
@@ -66,7 +76,7 @@ export function Navbar({ hasCertificates }: { hasCertificates: boolean }) {
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex gap-5 lg:gap-10">
+          <div className="hidden xl:flex gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -81,7 +91,7 @@ export function Navbar({ hasCertificates }: { hasCertificates: boolean }) {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden text-white p-2 hover:bg-white/5 rounded-xl transition-colors"
+            className="xl:hidden text-white p-2 hover:bg-white/5 rounded-xl transition-colors"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -96,17 +106,17 @@ export function Navbar({ hasCertificates }: { hasCertificates: boolean }) {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="md:hidden bg-[#2d2d2d] border-t border-white/5" // Pastikan BG tidak transparan agar tidak tembus saat scroll
+              className="xl:hidden bg-[#2d2d2d] border-t border-white/5" // Pastikan BG tidak transparan agar tidak tembus saat scroll
             >
-              <div className="px-8 py-10 flex flex-col gap-8">
+              <div className="px-8 py-8 flex flex-col gap-5 max-h-[calc(100dvh-6rem)] overflow-y-auto">
                 {navLinks.map((link, i) => (
                   <motion.a
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.1 }}
+                    transition={{ delay: i * 0.05 }}
                     key={link.name}
                     href={link.href}
-                    className="text-3xl font-black text-white hover:text-[#fed001] transition-colors"
+                    className="text-2xl font-black text-white hover:text-[#fed001] transition-colors"
                     onClick={(e) => {
                       // 1. Cegah perilaku default anchor agar tidak lompat kasar
                       e.preventDefault();

@@ -52,6 +52,14 @@ export default async function AdminLayout({
             <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> CERTIFICATES
           </Link>
 
+          <Link href="/admin/experience" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> EXPERIENCE
+          </Link>
+
+          <Link href="/admin/education" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> EDUCATION
+          </Link>
+
           <Link href="/admin/settings" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
             <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> SYS_SETTINGS
           </Link>
