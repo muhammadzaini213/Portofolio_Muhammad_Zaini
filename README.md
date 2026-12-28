@@ -37,6 +37,8 @@
 
 **Featured entries:** Games, software, websites and articles each have their own featured card — the first one marked in the admin panel shows on the home page.
 
+**Separate lists:** Games, software and websites each have their own page in the admin sidebar.
+
 **Quick toggles:** Featured and front page are checkboxes in the project list, saved as soon as they are ticked, with a count for each section.
 
 **Drag and drop order:** Games, software, websites, articles, certificates, experience and education are sorted by dragging rows in the admin panel, or with the arrow keys — the public pages follow the same order.

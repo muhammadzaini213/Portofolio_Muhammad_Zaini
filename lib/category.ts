@@ -20,6 +20,11 @@ export function groupByCategory<T extends { category: string }>(projects: T[]) {
   }))
 }
 
+/** Daftar project satu kategori di panel admin. */
+export function adminListHref(category: string): string {
+  return `/admin/projects?category=${parseCategory(category)}`
+}
+
 /** Label tombol link di halaman detail project. */
 export function linkLabels(category: string, link: string) {
   const id = parseCategory(category)

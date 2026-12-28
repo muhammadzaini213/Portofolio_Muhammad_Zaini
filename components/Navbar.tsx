@@ -65,14 +65,9 @@ export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificat
               />
             </div>
 
-            <div className="relative flex flex-col justify-center overflow-hidden h-full">
-              <span className="font-black tracking-tighter text-white text-lg leading-none transition-transform duration-300 group-hover:-translate-y-2">
-                ZAINI
-              </span>
-              <span className="absolute bottom-0 left-0 text-[9px] font-mono text-[#fed001] tracking-[0.2em] uppercase opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-[-2px] transition-all duration-300">
-                Systems
-              </span>
-            </div>
+            <span className="font-black tracking-tighter text-white text-lg leading-none whitespace-nowrap">
+              MUHAMMAD ZAINI
+            </span>
           </a>
 
           {/* Desktop Nav */}
