@@ -92,7 +92,7 @@ export function Articles({ articles }: ArticlesProps) {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="grid md:grid-cols-2 gap-x-12 gap-y-10"
+                    className="grid md:grid-cols-2 gap-x-12 gap-y-10 md:center-last-12"
                 >
                     {latestArticles.map((a) => (
                         <motion.div key={a.id} variants={itemVariants}>

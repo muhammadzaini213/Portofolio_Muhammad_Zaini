@@ -14,6 +14,15 @@
   --animate-fade-in: fade-in 0.5s ease-out;
 }
 
+/* Grid 2 kolom: item terakhir yang sendirian ditaruh di tengah. Angkanya sama dengan gap grid itu. */
+@utility center-last-* {
+  & > :last-child:nth-child(odd) {
+    grid-column: span 2;
+    justify-self: center;
+    width: calc(50% - var(--spacing) * --value(integer) / 2);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

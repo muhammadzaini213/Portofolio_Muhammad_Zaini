@@ -102,7 +102,7 @@ export default async function ProjectsPage() {
                   <div className="h-[1px] flex-1 bg-white/10" />
                   <span className="text-white/30 font-mono text-xs">{rest.length} {rest.length === 1 ? "project" : "projects"}</span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:center-last-6">
                   {rest.map((p) => (
                     <Link
                       key={p.id}

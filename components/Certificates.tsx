@@ -33,7 +33,7 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
         </Link>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:max-lg:center-last-6">
         {homeCertificates.map((c, i) => (
           <motion.div
             key={c.id}
