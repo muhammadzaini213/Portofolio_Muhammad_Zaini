@@ -47,6 +47,22 @@ export async function saveCertificate(id: string | null, formData: FormData): Pr
   return {}
 }
 
+/** Ubah centang halaman depan dari daftar sertifikat. */
+export async function setCertificateHome(id: string, homeDisplay: boolean): Promise<{ success: boolean }> {
+  await requireAdmin()
+  if (typeof homeDisplay !== "boolean") return { success: false }
+
+  try {
+    await prisma.certificate.update({ where: { id }, data: { homeDisplay } })
+  } catch (err) {
+    console.error(err)
+    return { success: false }
+  }
+
+  revalidatePath("/", "layout")
+  return { success: true }
+}
+
 export async function deleteCertificate(id: string) {
   await requireAdmin()
 

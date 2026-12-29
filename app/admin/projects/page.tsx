@@ -4,9 +4,10 @@ import { prisma } from "@/lib/prisma"
 import { CATEGORIES, groupByCategory } from "@/lib/category"
 import { PROJECT_ORDER } from "@/lib/order"
 import Link from "next/link"
+import FlagCheckbox from "@/components/admin/FlagCheckbox"
 import SortableTable from "@/components/admin/SortableTable"
 import { reorderProjects } from "../reorder"
-import ProjectFlag from "./ProjectFlag"
+import { setProjectFlag } from "./[slug]/actions"
 import ProjectRowActions from "./ProjectRowActions"
 
 function Head({ items }: { items: Project[] }) {
@@ -72,10 +73,10 @@ function toRow(p: Project) {
         </td>
         <td className="p-4 text-white/40 text-xs hidden lg:table-cell">{p.role}</td>
         <td className="p-4">
-          <ProjectFlag id={p.id} flag="featured" checked={p.featured} label={`Featured: ${p.title}`} />
+          <FlagCheckbox checked={p.featured} label={`Featured: ${p.title}`} onSave={setProjectFlag.bind(null, p.id, "featured")} />
         </td>
         <td className="p-4">
-          <ProjectFlag id={p.id} flag="homeDisplay" checked={p.homeDisplay} label={`Front page: ${p.title}`} />
+          <FlagCheckbox checked={p.homeDisplay} label={`Front page: ${p.title}`} onSave={setProjectFlag.bind(null, p.id, "homeDisplay")} />
         </td>
         <td className="p-4">
           <ProjectRowActions id={p.id} />
