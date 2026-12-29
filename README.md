@@ -27,7 +27,7 @@
 
 **Project showcase:** Projects store Markdown content, role, cover image, optional icon and external link — featured and home-display flags control where each project appears. A category separates games, software and websites, each with its own section and its own page at `/projects/category/…`.
 
-**Article publishing:** Articles have slug, summary, body, draft/publish toggle and timestamps — served at `/articles/[slug]`.
+**Article publishing:** Articles have slug, summary, optional thumbnail, body, draft/publish toggle and timestamps — served at `/articles/[slug]`.
 
 **Certificates:** Each certificate has an issuer, dates, credential ID, verify link and optional image — listed with category filters at `/certificates`, with up to six chosen for the home page, in at most two rows.
 
@@ -104,7 +104,7 @@ npx prisma db seed
 |---|---|---|
 | `SiteConfig` | Singleton hero and about section | `heroTitle`, `heroSubtitle`, `aboutText`, `aboutSubtext`, `profileImg` |
 | `Project` | Portfolio project | `id`, `slug`, `title`, `role`, `desc`, `content`, `img`, `icon`, `link`, `category`, `position`, `featured`, `homeDisplay`, `createdAt` |
-| `Article` | Blog article | `id`, `slug`, `title`, `desc`, `content`, `position`, `published`, `featured`, `createdAt`, `updatedAt` |
+| `Article` | Blog article | `id`, `slug`, `title`, `desc`, `img`, `content`, `position`, `published`, `featured`, `createdAt`, `updatedAt` |
 | `Certificate` | Course or event certificate | `id`, `title`, `issuer`, `category`, `issued`, `expires`, `credentialId`, `url`, `img`, `position`, `homeDisplay`, `createdAt` |
 | `Experience` | Place worked at | `id`, `organization`, `location`, `url`, `img`, `position`, `createdAt`, `roles` |
 | `ExperienceRole` | One stage at a place | `id`, `experienceId`, `title`, `type`, `start`, `end`, `desc` |
@@ -176,6 +176,8 @@ Uploads go to the `portfolio-assets` bucket in Supabase Storage through `lib/upl
 > Upgrading to v1.5.0: run `prisma/experience-education.sql` the same way. It adds the empty `Experience`, `ExperienceRole` and `Education` tables.
 >
 > Upgrading to v1.7.0: run `prisma/project-icon.sql` the same way. It adds the `icon` column for projects.
+>
+> Upgrading to v1.8.0: run `prisma/article-thumbnail.sql` the same way. It adds the `img` column for articles.
 
 Deploy on Vercel and set the three environment variables in the project settings.
 

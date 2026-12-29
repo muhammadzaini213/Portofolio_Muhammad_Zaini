@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { Metadata } from "next";
@@ -18,6 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const article = await prisma.article.findUnique({ where: { slug } });
   if (!article || !article.published) return { title: "Article Not Found" };
 
+  const image = article.img || "/images/og-preview.png";
+
   return {
     title: `${article.title} | Zaini Portfolio`,
     description: article.desc,
@@ -25,14 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: article.title,
       description: article.desc,
       url: `/articles/${article.slug}`,
-      images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: article.title }],
+      images: [{ url: image, alt: article.title }],
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.desc,
-      images: ["/images/og-preview.png"],
+      images: [image],
     },
   };
 }
@@ -82,6 +85,12 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
             )}
           </div>
         </header>
+
+        {article.img && (
+          <div className="relative aspect-video max-w-3xl mb-10 md:mb-16 rounded-2xl overflow-hidden border border-white/10">
+            <Image src={article.img} alt="" fill priority unoptimized className="object-cover" />
+          </div>
+        )}
 
         <Content content={article.content} className="md:col-span-2" />
 

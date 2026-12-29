@@ -34,13 +34,15 @@ interface LogoFieldProps {
   /** Dipakai di judul dan tombol, misalnya "Logo" */
   label?: string
   hint?: string
+  /** Pratinjau 16:9, bukan kotak */
+  wide?: boolean
   img: string
   onChange: (img: string) => void
   onUploading: (isUploading: boolean) => void
 }
 
-/** Gambar kecil opsional; url-nya ikut terkirim lewat input tersembunyi. */
-export function LogoField({ name = "img", label = "Logo", hint, img, onChange, onUploading }: LogoFieldProps) {
+/** Gambar opsional; url-nya ikut terkirim lewat input tersembunyi. */
+export function LogoField({ name = "img", label = "Logo", hint, wide = false, img, onChange, onUploading }: LogoFieldProps) {
   const fileInput = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
 
@@ -64,7 +66,7 @@ export function LogoField({ name = "img", label = "Logo", hint, img, onChange, o
       <p className={LABEL}>{label} (Optional)</p>
       {hint && <p className="text-[10px] text-white/40">{hint}</p>}
       {/* eslint-disable-next-line @next/next/no-img-element -- pratinjau dari Supabase Storage */}
-      {img && <img src={img} alt="Preview" className="w-24 h-24 object-contain border border-white/10" />}
+      {img && <img src={img} alt="Preview" className={`border border-white/10 ${wide ? "w-full max-w-md aspect-video object-cover" : "w-24 h-24 object-contain"}`} />}
       <div className="flex gap-3">
         <button
           type="button"

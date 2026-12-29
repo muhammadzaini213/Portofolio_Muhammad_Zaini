@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { ChevronLeft, Save, Loader2 } from "lucide-react"
+import { LogoField } from "@/components/admin/fields"
 import { createArticle } from "../actions"
 
 const Editor = dynamic(() => import("@/components/admin/Editor"), {
@@ -16,6 +17,8 @@ const Editor = dynamic(() => import("@/components/admin/Editor"), {
 export default function NewArticlePage() {
   const router = useRouter()
   const [content, setContent] = useState("")
+  const [img, setImg] = useState("")
+  const [isUploading, setIsUploading] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -69,6 +72,8 @@ export default function NewArticlePage() {
           </div>
         </div>
 
+        <LogoField label="Thumbnail" hint="Wide 16:9 image. Shown in the article lists, on top of the article and in link previews." wide img={img} onChange={setImg} onUploading={setIsUploading} />
+
         {/* Content */}
         <div className="bg-white/[0.02] border border-white/10 p-8">
           <div className="flex justify-between items-center mb-4">
@@ -98,7 +103,7 @@ export default function NewArticlePage() {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || isUploading}
           className="w-full bg-accent hover:bg-white text-black font-black py-6 flex items-center justify-center gap-4 transition-all disabled:opacity-30 uppercase text-sm tracking-[0.3em] shadow-[0_0_20px_rgba(254,208,1,0.15)]"
         >
           {isSubmitting ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { motion } from "framer-motion";
@@ -10,6 +11,7 @@ interface Article {
   slug: string;
   title: string;
   desc: string;
+  img: string | null;
   content: string;
   published: boolean;
   featured: boolean;
@@ -101,6 +103,11 @@ export function Articles({ articles }: ArticlesProps) {
                                 className="group block relative"
                             >
                                 <div className="flex flex-col gap-4">
+                                    {a.img && (
+                                        <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10">
+                                            <Image src={a.img} alt="" fill unoptimized className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                                        </div>
+                                    )}
                                     <div className="flex items-center gap-3 text-white/30 font-mono text-[10px] uppercase tracking-widest transition-colors group-hover:text-accent/60">
                                         <BookOpen size={14} />
                                         <span>Technical Writing</span>
