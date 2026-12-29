@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { ChevronLeft, Save, Loader2, Trash2 } from "lucide-react"
+import { LogoField } from "@/components/admin/fields"
+import { deleteImage } from "@/lib/upload"
 import { updateArticle, deleteArticle } from "../actions"
 
 const Editor = dynamic(() => import("@/components/admin/Editor"), {
@@ -18,6 +20,7 @@ interface Article {
   title: string
   slug: string
   desc: string
+  img: string | null
   content: string
   published: boolean
   featured: boolean
@@ -27,6 +30,8 @@ interface Article {
 export default function EditArticleClient({ article }: { article: Article }) {
   const router = useRouter()
   const [content, setContent] = useState(article.content)
+  const [img, setImg] = useState(article.img ?? "")
+  const [isUploading, setIsUploading] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
@@ -37,6 +42,8 @@ export default function EditArticleClient({ article }: { article: Article }) {
     const formData = new FormData(e.currentTarget)
     try {
       await updateArticle(article.id, formData, content)
+      // Thumbnail lama tidak dipakai lagi
+      if (article.img && article.img !== img) await deleteImage(article.img).catch(console.error)
       router.refresh()
       router.push("/admin/articles")
     } catch {
@@ -112,6 +119,8 @@ export default function EditArticleClient({ article }: { article: Article }) {
           </div>
         </div>
 
+        <LogoField label="Thumbnail" hint="Wide 16:9 image. Shown in the article lists, on top of the article and in link previews." wide img={img} onChange={setImg} onUploading={setIsUploading} />
+
         {/* Content */}
         <div className="bg-white/[0.02] border border-white/10 p-8">
           <div className="flex justify-between items-center mb-4">
@@ -141,7 +150,7 @@ export default function EditArticleClient({ article }: { article: Article }) {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || isUploading}
           className="w-full bg-accent hover:bg-white text-black font-black py-6 flex items-center justify-center gap-4 transition-all disabled:opacity-30 uppercase text-sm tracking-[0.3em] shadow-[0_0_20px_rgba(254,208,1,0.15)]"
         >
           {isSubmitting ? (
