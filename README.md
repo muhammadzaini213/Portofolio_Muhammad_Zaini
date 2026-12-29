@@ -29,7 +29,7 @@
 
 **Article publishing:** Articles have slug, summary, body, draft/publish toggle and timestamps — served at `/articles/[slug]`.
 
-**Certificates:** Each certificate has an issuer, dates, credential ID, verify link and optional image — listed with category filters at `/certificates`, with up to six chosen for the home page.
+**Certificates:** Each certificate has an issuer, dates, credential ID, verify link and optional image — listed with category filters at `/certificates`, with up to six chosen for the home page, in at most two rows.
 
 **Experience and education:** Each place holds one or more stages with their own role, type, dates and description — shown as a timeline with the total time spent there. Education lists schools with degree and dates. A section stays hidden until it has an entry.
 

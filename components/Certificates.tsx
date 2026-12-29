@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { CertificateCard } from "./CertificateCard";
 
 export function Certificates({ certificates }: { certificates: Certificate[] }) {
-  // Hanya tampilkan yang homeDisplay: true, max 6
+  // Hanya tampilkan yang homeDisplay: true, paling banyak 2 baris: 6 di desktop, 4 di tablet, 2 di HP
   const homeCertificates = certificates.filter((c) => c.homeDisplay).slice(0, 6);
 
   if (certificates.length === 0) return null;
@@ -37,6 +37,7 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
         {homeCertificates.map((c, i) => (
           <motion.div
             key={c.id}
+            className={i >= 4 ? "hidden lg:block" : i >= 2 ? "hidden md:block" : undefined}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

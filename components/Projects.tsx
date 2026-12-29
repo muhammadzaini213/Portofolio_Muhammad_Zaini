@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { BrowserBar } from "./BrowserBar";
 
 interface Project {
   id: string;
@@ -24,6 +25,8 @@ interface ProjectsProps {
   eyebrow: string;
   title: string;
   allHref?: string;
+  /** "list": baris tanpa gambar; "browser": kartu berbingkai jendela browser */
+  layout?: "cards" | "list" | "browser";
   projects: Project[];
 }
 
@@ -46,7 +49,7 @@ const itemVariants = {
   },
 };
 
-export function Projects({ id, eyebrow, title, projects, allHref = "/projects" }: ProjectsProps) {
+export function Projects({ id, eyebrow, title, projects, allHref = "/projects", layout = "cards" }: ProjectsProps) {
   // Hanya tampilkan yang homeDisplay: true, max 6
   const homeProjects = projects.filter((p) => p.homeDisplay).slice(0, 6);
   const hasMore = projects.length > homeProjects.length;
@@ -83,49 +86,17 @@ export function Projects({ id, eyebrow, title, projects, allHref = "/projects" }
         </div>
       </motion.div>
 
-      {/* Grid */}
+      {/* Isi */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 md:center-last-8"
+        className={layout === "list" ? "border-y border-white/10 divide-y divide-white/10" : "grid grid-cols-1 md:grid-cols-2 gap-8 md:center-last-8"}
       >
         {homeProjects.map((p) => (
           <motion.div key={p.id} variants={itemVariants}>
-            <Link
-              href={`/projects/${p.slug}`}
-              className="group relative block bg-[#2d2d2d] rounded-2xl overflow-hidden border border-white/5 transition-all duration-500 hover:border-[#fed001]/50 hover:-translate-y-2"
-            >
-              {/* Image Container */}
-              <div className="relative aspect-video overflow-hidden">
-                <Image
-                  src={p.img}
-                  alt={p.title}
-                  fill
-                  unoptimized
-                  className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
-                />
-                {/* Overlay on Hover */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="bg-[#fed001] p-3 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <ArrowUpRight size={24} className="text-black" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#fed001] transition-colors">
-                    {p.title}
-                  </h3>
-                </div>
-                <p className="text-white/50 text-sm font-medium uppercase tracking-wider">
-                  {p.role}
-                </p>
-              </div>
-            </Link>
+            {layout === "list" ? <ProjectRow project={p} /> : <ProjectCard project={p} framed={layout === "browser"} />}
           </motion.div>
         ))}
       </motion.div>
@@ -148,5 +119,65 @@ export function Projects({ id, eyebrow, title, projects, allHref = "/projects" }
         </motion.div>
       )}
     </section>
+  );
+}
+
+function ProjectCard({ project: p, framed }: { project: Project; framed: boolean }) {
+  return (
+    <Link
+      href={`/projects/${p.slug}`}
+      className="group relative block bg-[#2d2d2d] rounded-2xl overflow-hidden border border-white/5 transition-all duration-500 hover:border-[#fed001]/50 hover:-translate-y-2"
+    >
+      {framed && <BrowserBar link={p.link} />}
+      {/* Image Container */}
+      <div className="relative aspect-video overflow-hidden">
+        <Image
+          src={p.img}
+          alt={p.title}
+          fill
+          unoptimized
+          className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+        />
+        {/* Overlay on Hover */}
+        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <div className="bg-[#fed001] p-3 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+            <ArrowUpRight size={24} className="text-black" />
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-6">
+        <div className="flex justify-between items-start mb-2">
+          <h3 className="text-xl font-bold text-white group-hover:text-[#fed001] transition-colors">
+            {p.title}
+          </h3>
+        </div>
+        <p className="text-white/50 text-sm font-medium uppercase tracking-wider">
+          {p.role}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+/** Baris ringkas tanpa gambar. */
+function ProjectRow({ project: p }: { project: Project }) {
+  return (
+    <Link
+      href={`/projects/${p.slug}`}
+      className="group grid grid-cols-[1fr_auto] md:grid-cols-[2fr_3fr_auto] items-center gap-x-6 md:gap-x-10 gap-y-3 py-6 md:py-7"
+    >
+      <div className="min-w-0">
+        <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#fed001] transition-colors break-words">{p.title}</h3>
+        <p className="text-[#fed001] font-mono text-[11px] uppercase tracking-wider mt-1.5">{p.role}</p>
+      </div>
+      <p className="text-white/60 text-sm md:text-base leading-relaxed line-clamp-3 md:line-clamp-2 col-span-2 md:col-span-1 row-start-2 md:row-start-auto">{p.desc}</p>
+      <ArrowUpRight
+        size={24}
+        aria-hidden
+        className="text-white/30 group-hover:text-[#fed001] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
+      />
+    </Link>
   );
 }

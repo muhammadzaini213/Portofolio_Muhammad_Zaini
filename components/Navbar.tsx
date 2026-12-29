@@ -10,9 +10,10 @@ interface NavbarProps {
   hasEducation: boolean;
   hasWebsites: boolean;
   hasCertificates: boolean;
+  hasArticles: boolean;
 }
 
-export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificates }: NavbarProps) {
+export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificates, hasArticles }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -37,7 +38,7 @@ export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificat
     { name: "Software", href: "#software" },
     ...(hasWebsites ? [{ name: "Websites", href: "#websites" }] : []),
     ...(hasCertificates ? [{ name: "Certificates", href: "#certificates" }] : []),
-    { name: "Articles", href: "#articles" },
+    ...(hasArticles ? [{ name: "Articles", href: "#articles" }] : []),
     { name: "Contact", href: "#contact" },
   ];
 
