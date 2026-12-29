@@ -20,6 +20,11 @@ export function groupByCategory<T extends { category: string }>(projects: T[]) {
   }))
 }
 
+/** Halaman publik berisi semua project satu kategori. */
+export function projectListHref(category: string): string {
+  return `/projects/category/${parseCategory(category)}`
+}
+
 /** Daftar project satu kategori di panel admin. */
 export function adminListHref(category: string): string {
   return `/admin/projects?category=${parseCategory(category)}`

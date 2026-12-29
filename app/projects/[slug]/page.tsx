@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Metadata } from "next";
-import { linkLabels } from "@/lib/category";
+import { linkLabels, parseCategory, projectListHref } from "@/lib/category";
 import { Content } from "@/components/Content";
 
 export async function generateStaticParams() {
@@ -50,21 +50,23 @@ export default async function ProjectDetail({
 
   const [project, allProjects] = await Promise.all([
     prisma.project.findUnique({ where: { slug } }),
-    prisma.project.findMany({ orderBy: PROJECT_ORDER, select: { slug: true, title: true } }),
+    prisma.project.findMany({ orderBy: PROJECT_ORDER, select: { slug: true, title: true, category: true } }),
   ]);
 
   if (!project) return notFound();
 
-  const currentIndex = allProjects.findIndex((p) => p.slug === slug);
-  const prev = allProjects[currentIndex - 1] ?? null;
-  const next = allProjects[currentIndex + 1] ?? null;
+  // Sebelumnya dan berikutnya tetap di kategori yang sama
+  const siblings = allProjects.filter((p) => parseCategory(p.category) === parseCategory(project.category));
+  const currentIndex = siblings.findIndex((p) => p.slug === slug);
+  const prev = siblings[currentIndex - 1] ?? null;
+  const next = siblings[currentIndex + 1] ?? null;
 
   return (
     <main className="min-h-screen bg-[#2d2d2d] text-white">
       <div className="max-w-7xl mx-auto px-6 pt-10 md:pt-20 pb-20">
 
         <Link
-          href="/projects"
+          href={projectListHref(project.category)}
           className="inline-flex items-center gap-2 text-white/40 hover:text-[#fed001] transition-colors mb-12 group"
         >
           <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" />

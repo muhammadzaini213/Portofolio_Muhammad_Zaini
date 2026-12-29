@@ -29,13 +29,18 @@ export function TextArea({ label, ...props }: { label: string } & ComponentProps
 }
 
 interface LogoFieldProps {
+  /** Nama input di form */
+  name?: string
+  /** Dipakai di judul dan tombol, misalnya "Logo" */
+  label?: string
+  hint?: string
   img: string
   onChange: (img: string) => void
   onUploading: (isUploading: boolean) => void
 }
 
-/** Logo opsional; url-nya ikut terkirim sebagai "img". */
-export function LogoField({ img, onChange, onUploading }: LogoFieldProps) {
+/** Gambar kecil opsional; url-nya ikut terkirim lewat input tersembunyi. */
+export function LogoField({ name = "img", label = "Logo", hint, img, onChange, onUploading }: LogoFieldProps) {
   const fileInput = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
 
@@ -47,7 +52,7 @@ export function LogoField({ img, onChange, onUploading }: LogoFieldProps) {
     try {
       onChange(await uploadImage(file))
     } catch {
-      alert("Gagal mengupload logo.")
+      alert(`Gagal mengupload ${label.toLowerCase()}.`)
     } finally {
       setIsUploading(false)
       onUploading(false)
@@ -56,7 +61,8 @@ export function LogoField({ img, onChange, onUploading }: LogoFieldProps) {
 
   return (
     <div className="bg-white/[0.02] border border-white/10 p-8 space-y-4">
-      <p className={LABEL}>Logo (Optional)</p>
+      <p className={LABEL}>{label} (Optional)</p>
+      {hint && <p className="text-[10px] text-white/40">{hint}</p>}
       {/* eslint-disable-next-line @next/next/no-img-element -- pratinjau dari Supabase Storage */}
       {img && <img src={img} alt="Preview" className="w-24 h-24 object-contain border border-white/10" />}
       <div className="flex gap-3">
@@ -67,7 +73,7 @@ export function LogoField({ img, onChange, onUploading }: LogoFieldProps) {
           className="flex items-center gap-2 border border-accent/30 text-accent hover:bg-accent hover:text-black px-4 py-3 text-[10px] uppercase tracking-widest font-bold transition-all disabled:opacity-40"
         >
           {isUploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-          {img ? "Change_Logo" : "Upload_Logo"}
+          {img ? "Change" : "Upload"}_{label}
         </button>
         {img && (
           <button
@@ -80,7 +86,7 @@ export function LogoField({ img, onChange, onUploading }: LogoFieldProps) {
         )}
       </div>
       <input type="file" ref={fileInput} onChange={handleFile} className="hidden" accept="image/*" />
-      <input type="hidden" name="img" value={img} />
+      <input type="hidden" name={name} value={img} />
     </div>
   )
 }

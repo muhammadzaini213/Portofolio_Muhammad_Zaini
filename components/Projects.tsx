@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { AppWindow, ArrowUpRight, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { BrowserBar } from "./BrowserBar";
@@ -12,6 +12,7 @@ interface Project {
   title: string;
   role: string;
   img: string;
+  icon: string | null;
   link: string | null;
   desc: string;
   featured: boolean;
@@ -24,8 +25,8 @@ interface ProjectsProps {
   id?: string;
   eyebrow: string;
   title: string;
-  allHref?: string;
-  /** "list": baris tanpa gambar; "browser": kartu berbingkai jendela browser */
+  allHref: string;
+  /** "list": baris dengan ikon kecil; "browser": kartu berbingkai jendela browser */
   layout?: "cards" | "list" | "browser";
   projects: Project[];
 }
@@ -49,7 +50,7 @@ const itemVariants = {
   },
 };
 
-export function Projects({ id, eyebrow, title, projects, allHref = "/projects", layout = "cards" }: ProjectsProps) {
+export function Projects({ id, eyebrow, title, projects, allHref, layout = "cards" }: ProjectsProps) {
   // Hanya tampilkan yang homeDisplay: true, max 6
   const homeProjects = projects.filter((p) => p.homeDisplay).slice(0, 6);
   const hasMore = projects.length > homeProjects.length;
@@ -161,16 +162,21 @@ function ProjectCard({ project: p, framed }: { project: Project; framed: boolean
   );
 }
 
-/** Baris ringkas tanpa gambar. */
-function ProjectRow({ project: p }: { project: Project }) {
+/** Baris ringkas dengan ikon. */
+export function ProjectRow({ project: p }: { project: Project }) {
   return (
     <Link
       href={`/projects/${p.slug}`}
       className="group grid grid-cols-[1fr_auto] md:grid-cols-[2fr_3fr_auto] items-center gap-x-6 md:gap-x-10 gap-y-3 py-6 md:py-7"
     >
-      <div className="min-w-0">
-        <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#fed001] transition-colors break-words">{p.title}</h3>
-        <p className="text-[#fed001] font-mono text-[11px] uppercase tracking-wider mt-1.5">{p.role}</p>
+      <div className="flex items-center gap-4 md:gap-5 min-w-0">
+        <div className="relative w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-xl overflow-hidden bg-black/20 flex items-center justify-center text-[#fed001]">
+          {p.icon ? <Image src={p.icon} alt="" fill unoptimized className="object-contain" /> : <AppWindow size={24} aria-hidden />}
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#fed001] transition-colors break-words">{p.title}</h3>
+          <p className="text-[#fed001] font-mono text-[11px] uppercase tracking-wider mt-1.5">{p.role}</p>
+        </div>
       </div>
       <p className="text-white/60 text-sm md:text-base leading-relaxed line-clamp-3 md:line-clamp-2 col-span-2 md:col-span-1 row-start-2 md:row-start-auto">{p.desc}</p>
       <ArrowUpRight

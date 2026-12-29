@@ -7,13 +7,11 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-
 
 interface NavbarProps {
   hasExperience: boolean;
-  hasEducation: boolean;
-  hasWebsites: boolean;
   hasCertificates: boolean;
   hasArticles: boolean;
 }
 
-export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificates, hasArticles }: NavbarProps) {
+export function Navbar({ hasExperience, hasCertificates, hasArticles }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -30,13 +28,11 @@ export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificat
     }
   });
 
+  // Sengaja singkat: Education ada tepat di bawah Experience, Software dan Websites di bawah Games
   const navLinks = [
     { name: "About", href: "#about" },
     ...(hasExperience ? [{ name: "Experience", href: "#experience" }] : []),
-    ...(hasEducation ? [{ name: "Education", href: "#education" }] : []),
-    { name: "Games", href: "#work" },
-    { name: "Software", href: "#software" },
-    ...(hasWebsites ? [{ name: "Websites", href: "#websites" }] : []),
+    { name: "Projects", href: "#work" },
     ...(hasCertificates ? [{ name: "Certificates", href: "#certificates" }] : []),
     ...(hasArticles ? [{ name: "Articles", href: "#articles" }] : []),
     { name: "Contact", href: "#contact" },
@@ -72,7 +68,7 @@ export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificat
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden xl:flex gap-6">
+          <div className="hidden lg:flex gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -87,7 +83,7 @@ export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificat
 
           {/* Mobile Toggle */}
           <button
-            className="xl:hidden text-white p-2 hover:bg-white/5 rounded-xl transition-colors"
+            className="lg:hidden text-white p-2 hover:bg-white/5 rounded-xl transition-colors"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -102,7 +98,7 @@ export function Navbar({ hasExperience, hasEducation, hasWebsites, hasCertificat
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="xl:hidden bg-[#2d2d2d] border-t border-white/5" // Pastikan BG tidak transparan agar tidak tembus saat scroll
+              className="lg:hidden bg-[#2d2d2d] border-t border-white/5" // Pastikan BG tidak transparan agar tidak tembus saat scroll
             >
               <div className="px-8 py-8 flex flex-col gap-5 max-h-[calc(100dvh-6rem)] overflow-y-auto">
                 {navLinks.map((link, i) => (

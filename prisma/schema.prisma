@@ -26,6 +26,7 @@ model Project {
   desc        String   @db.Text
   content     String   @db.Text // Markdown detail proyek
   img         String
+  icon        String? // ikon kecil, dipakai di daftar software
   link        String?
   category    String   @default("game") // lihat CATEGORIES di lib/category.ts
   position    Int      @default(0) // urutan manual per kategori, lihat lib/order.ts

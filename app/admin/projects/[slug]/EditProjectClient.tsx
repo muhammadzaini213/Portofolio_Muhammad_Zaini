@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ChevronLeft, Save, Upload, Loader2, Trash2 } from "lucide-react";
-import { uploadImage } from "@/lib/upload";
+import { LogoField } from "@/components/admin/fields";
+import { deleteImage, uploadImage } from "@/lib/upload";
 import { ActionResult, deleteProject, updateProject } from "./actions";
 
 const Editor = dynamic(() => import("@/components/admin/Editor"), {
@@ -23,6 +24,7 @@ interface Project {
   role: string;
   desc: string;
   img: string;
+  icon: string | null;
   link: string | null;
   category: string;
   content: string;
@@ -36,8 +38,10 @@ export default function EditProjectClient({ project }: { project: Project }) {
 
   const [content, setContent] = useState(project.content);
   const [coverUrl, setCoverUrl] = useState(project.img);
+  const [icon, setIcon] = useState(project.icon ?? "");
 
   const [isUploading, setIsUploading] = useState(false);
+  const [isUploadingIcon, setIsUploadingIcon] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -80,6 +84,9 @@ export default function EditProjectClient({ project }: { project: Project }) {
         alert(res.message || "Gagal menyimpan perubahan.");
         return;
       }
+
+      // Ikon lama tidak dipakai lagi
+      if (project.icon && project.icon !== icon) await deleteImage(project.icon).catch(console.error);
 
       router.refresh();
       router.push(adminListHref(parseCategory(formData.get("category"))));
@@ -202,6 +209,8 @@ export default function EditProjectClient({ project }: { project: Project }) {
           <input type="hidden" name="img" value={coverUrl} />
         </div>
 
+        <LogoField name="icon" label="Icon" hint="Square image. Shown next to the name in the software list." img={icon} onChange={setIcon} onUploading={setIsUploadingIcon} />
+
         {/* Form fields */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white/[0.02] border border-white/10 p-8">
           <div className="space-y-6">
@@ -289,7 +298,7 @@ export default function EditProjectClient({ project }: { project: Project }) {
         {/* Submit */}
         <button
           type="submit"
-          disabled={isSubmitting || isUploading}
+          disabled={isSubmitting || isUploading || isUploadingIcon}
           className="w-full bg-accent hover:bg-white text-black font-black py-6 flex items-center justify-center gap-4 transition-all disabled:opacity-30 uppercase text-sm tracking-[0.3em] shadow-[0_0_20px_rgba(254,208,1,0.15)] hover:shadow-[0_0_30px_rgba(254,208,1,0.3)]"
         >
           {isSubmitting ? (
