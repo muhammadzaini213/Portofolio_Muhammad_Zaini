@@ -44,6 +44,7 @@ export default async function Home() {
         hasEducation={education.length > 0}
         hasWebsites={websites.length > 0}
         hasCertificates={certificates.length > 0}
+        hasArticles={articles.length > 0}
       />
       <Hero siteConfig={siteConfig} />
       <About siteConfig={siteConfig} profile={profile} />
@@ -58,12 +59,13 @@ export default async function Home() {
           title="Software"
           projects={software}
           allHref="/projects#software"
+          layout="list"
         />
       </div>
       {websites.length > 0 && (
         <div id="websites">
-          <Featured title="Featured Website" projects={websites} />
-          <Projects eyebrow="On the Web" title="Websites" projects={websites} allHref="/projects#website" />
+          <Featured title="Featured Website" projects={websites} browser />
+          <Projects eyebrow="On the Web" title="Websites" projects={websites} allHref="/projects#website" layout="browser" />
         </div>
       )}
       <Certificates certificates={certificates} />

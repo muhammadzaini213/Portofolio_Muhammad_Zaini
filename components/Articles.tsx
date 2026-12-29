@@ -25,6 +25,8 @@ export function Articles({ articles }: ArticlesProps) {
     const featured = articles.find((a) => a.featured);
     const latestArticles = articles.filter((a) => a !== featured).slice(0, 4);
 
+    if (articles.length === 0) return null;
+
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -84,9 +86,7 @@ export function Articles({ articles }: ArticlesProps) {
                 </motion.div>
             )}
 
-            {articles.length === 0 ? (
-                <p className="text-white/30 font-mono text-sm">No articles yet.</p>
-            ) : (
+            {latestArticles.length > 0 && (
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
