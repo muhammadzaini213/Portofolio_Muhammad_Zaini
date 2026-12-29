@@ -37,7 +37,7 @@ export function CertificateList({ certificates }: { certificates: Certificate[] 
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:max-lg:center-last-6">
         {shown.map((c) => (
           <CertificateCard key={c.id} certificate={c} reserveImage={shown.some((other) => other.img)} />
         ))}
