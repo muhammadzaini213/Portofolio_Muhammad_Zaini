@@ -9,7 +9,7 @@ import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Navbar } from '@/components/Navbar';
 import { Projects } from '@/components/Projects';
-import { groupByCategory } from '@/lib/category';
+import { groupByCategory, projectListHref } from '@/lib/category';
 import { ARTICLE_ORDER, CERTIFICATE_ORDER, EDUCATION_ORDER, EXPERIENCE_ORDER, PROJECT_ORDER, ROLE_ORDER } from '@/lib/order';
 import { currentMonth } from '@/lib/period';
 import { prisma } from '@/lib/prisma';
@@ -41,8 +41,6 @@ export default async function Home() {
     <main className="bg-primary text-white">
       <Navbar
         hasExperience={experience.length > 0}
-        hasEducation={education.length > 0}
-        hasWebsites={websites.length > 0}
         hasCertificates={certificates.length > 0}
         hasArticles={articles.length > 0}
       />
@@ -51,21 +49,21 @@ export default async function Home() {
       <Experience experience={experience} now={currentMonth()} />
       <Education education={education} />
       <Featured title="Featured Game" projects={games} />
-      <Projects id="work" eyebrow="Archive" title="Games" projects={games} />
+      <Projects id="work" eyebrow="Archive" title="Games" projects={games} allHref={projectListHref("game")} />
       <div id="software">
         <Featured title="Featured Software" projects={software} />
         <Projects
           eyebrow="Open Source & Tools"
           title="Software"
           projects={software}
-          allHref="/projects#software"
+          allHref={projectListHref("software")}
           layout="list"
         />
       </div>
       {websites.length > 0 && (
         <div id="websites">
           <Featured title="Featured Website" projects={websites} browser />
-          <Projects eyebrow="On the Web" title="Websites" projects={websites} allHref="/projects#website" layout="browser" />
+          <Projects eyebrow="On the Web" title="Websites" projects={websites} allHref={projectListHref("website")} layout="browser" />
         </div>
       )}
       <Certificates certificates={certificates} />

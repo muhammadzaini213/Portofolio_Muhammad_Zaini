@@ -22,6 +22,7 @@ export async function updateProject(
     const role = formData.get("role") as string;
     const desc = formData.get("desc") as string;
     const img = formData.get("img") as string;
+    const icon = (formData.get("icon") as string) || null;
     const link = formData.get("link") as string | null;
     const featured = formData.get("featured") === "on";
     const homeDisplay = formData.get("homeDisplay") === "on";
@@ -33,6 +34,7 @@ export async function updateProject(
         role,
         desc,
         img,
+        icon,
         link,
         category: parseCategory(formData.get("category")),
         content,

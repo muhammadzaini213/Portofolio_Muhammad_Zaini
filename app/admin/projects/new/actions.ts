@@ -22,6 +22,7 @@ export async function createProject(formData: FormData, content: string) {
       role: formData.get("role") as string,
       desc: formData.get("desc") as string,
       img: formData.get("img") as string,
+      icon: (formData.get("icon") as string) || null,
       link: (formData.get("link") as string) || null,
       category: parseCategory(formData.get("category")),
       content,
