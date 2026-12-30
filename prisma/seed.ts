@@ -24,6 +24,8 @@ async function main() {
       aboutSubtext:
         "Currently focused on indie development and experimental systems design.",
       profileImg: "/images/profile.png",
+      articlesIntro:
+        "Thoughts on gameplay architecture, AI systems, and technical lessons learned from game development.",
     },
   });
 
@@ -105,7 +107,7 @@ async function main() {
   }
 
   // Software projects, sertifikat, dan tabel experience/education: SQL yang sama dengan yang dipakai untuk database live
-  for (const file of ["software.sql", "project-icon.sql", "article-thumbnail.sql", "certificates.sql", "certificate-images.sql", "experience-education.sql"]) {
+  for (const file of ["software.sql", "project-icon.sql", "article-thumbnail.sql", "article-label.sql", "certificates.sql", "certificate-images.sql", "experience-education.sql"]) {
     const sql = readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
     for (const statement of sql.split(/;\s*\n/).filter((s) => s.trim())) {
       await prisma.$executeRawUnsafe(statement);

@@ -15,6 +15,7 @@ interface Props {
     aboutText: string
     aboutSubtext: string
     profileImg: string
+    articlesIntro: string | null
   } | null
   profile: {
     email: string
@@ -298,6 +299,12 @@ export default function SettingsClient({ siteConfig, profile, siteMetadata }: Pr
             <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold border-b border-white/5 pb-3">About_Section</p>
             <TextAreaField label="About_Text (Main)" name="aboutText" defaultValue={siteConfig?.aboutText} rows={5} />
             <TextAreaField label="About_Subtext (Secondary)" name="aboutSubtext" defaultValue={siteConfig?.aboutSubtext} rows={4} />
+          </div>
+
+          {/* Articles Page */}
+          <div className="bg-white/[0.02] border border-white/10 p-6 space-y-5">
+            <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold border-b border-white/5 pb-3">Articles_Page</p>
+            <TextAreaField label="Intro (Optional, under the page title)" name="articlesIntro" defaultValue={siteConfig?.articlesIntro ?? undefined} rows={3} />
           </div>
 
           <SaveButton loading={heroLoading} saved={heroSaved} />
