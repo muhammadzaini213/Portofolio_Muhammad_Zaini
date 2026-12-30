@@ -1,18 +1,7 @@
-import { adminListHref, CATEGORIES } from "@/lib/category";
+import { MENU } from "@/lib/admin-menu";
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-
-/** Urutannya mengikuti bagian di halaman depan (app/page.tsx). */
-const MENU = [
-  { href: "/admin", label: "DASHBOARD" },
-  { href: "/admin/experience", label: "EXPERIENCE" },
-  { href: "/admin/education", label: "EDUCATION" },
-  ...CATEGORIES.map((c) => ({ href: adminListHref(c.id), label: c.title.toUpperCase() })),
-  { href: "/admin/certificates", label: "CERTIFICATES" },
-  { href: "/admin/articles", label: "ARTICLES_LOG" },
-  { href: "/admin/settings", label: "SYS_SETTINGS" },
-];
 
 export default async function AdminLayout({
   children,
@@ -43,15 +32,20 @@ export default async function AdminLayout({
             System Control
           </h2>
           <h1 className="text-xl font-black tracking-tighter">
-            ZAINI_OS <span className="text-white/20">v1.0</span>
+            ZAINI_OS <span className="text-white/20">v{process.env.APP_VERSION}</span>
           </h1>
         </div>
 
-        <nav className="flex-1 space-y-1 font-mono text-xs">
-          {MENU.map(({ href, label }) => (
-            <Link key={href} href={href} className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> {label}
-            </Link>
+        <nav className="flex-1 space-y-5 font-mono text-xs">
+          {MENU.map(({ title, items }) => (
+            <div key={title}>
+              <p className="px-3 mb-1 text-[10px] text-white/40 uppercase tracking-[0.2em]">{title}</p>
+              {items.map(({ href, label, Icon }) => (
+                <Link key={href} href={href} className="flex items-center gap-3 px-3 py-2.5 text-white/60 hover:text-accent hover:bg-white/[0.03] transition-all group">
+                  <Icon size={16} aria-hidden className="shrink-0 text-accent/70 group-hover:text-accent transition-colors" /> {label}
+                </Link>
+              ))}
+            </div>
           ))}
         </nav>
 

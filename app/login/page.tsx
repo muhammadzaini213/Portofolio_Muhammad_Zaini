@@ -36,7 +36,7 @@ export default function LoginPage() {
       <div className="relative w-full max-w-sm">
         <div className="mb-10 text-center">
           <p className="text-accent text-[9px] tracking-[0.5em] uppercase mb-3 font-bold">System_Authentication</p>
-          <h1 className="text-3xl font-black text-white">ZAINI_OS <span className="text-white/20">v1.0</span></h1>
+          <h1 className="text-3xl font-black text-white">ZAINI_OS <span className="text-white/20">v{process.env.APP_VERSION}</span></h1>
           <p className="text-white/20 text-[10px] mt-2 uppercase tracking-widest">Admin Access Required</p>
         </div>
 
