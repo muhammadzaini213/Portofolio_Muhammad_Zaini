@@ -11,6 +11,7 @@ interface Article {
   slug: string;
   title: string;
   desc: string;
+  label: string | null;
   img: string | null;
   content: string;
   published: boolean;
@@ -108,10 +109,12 @@ export function Articles({ articles }: ArticlesProps) {
                                             <Image src={a.img} alt="" fill unoptimized className="object-cover transition-transform duration-700 group-hover:scale-105" />
                                         </div>
                                     )}
-                                    <div className="flex items-center gap-3 text-white/30 font-mono text-[10px] uppercase tracking-widest transition-colors group-hover:text-accent/60">
-                                        <BookOpen size={14} />
-                                        <span>Technical Writing</span>
-                                    </div>
+                                    {a.label && (
+                                        <div className="flex items-center gap-3 text-white/30 font-mono text-[10px] uppercase tracking-widest transition-colors group-hover:text-accent/60">
+                                            <BookOpen size={14} />
+                                            <span>{a.label}</span>
+                                        </div>
+                                    )}
 
                                     <h3 className="text-2xl font-bold text-white group-hover:text-accent transition-all duration-300 leading-tight">
                                         {a.title}

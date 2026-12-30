@@ -59,9 +59,9 @@ export default async function ArticleDetail({ params }: { params: Promise<{ slug
         </Link>
 
         <header className="mb-10 md:mb-16 border-b border-white/10 pb-10 max-w-3xl">
-          <h2 className="text-[#fed001] font-mono text-xs uppercase tracking-widest mb-4">
-            Technical Writing
-          </h2>
+          {article.label && (
+            <p className="text-[#fed001] font-mono text-xs uppercase tracking-widest mb-4">{article.label}</p>
+          )}
           <h1 className="text-3xl md:text-5xl font-black mb-6 leading-tight">
             {article.title}
           </h1>

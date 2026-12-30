@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { ChevronLeft, Save, Loader2, Trash2 } from "lucide-react"
-import { LogoField } from "@/components/admin/fields"
+import { Field, LogoField } from "@/components/admin/fields"
 import { deleteImage } from "@/lib/upload"
 import { updateArticle, deleteArticle } from "../actions"
 
@@ -20,6 +20,7 @@ interface Article {
   title: string
   slug: string
   desc: string
+  label: string | null
   img: string | null
   content: string
   published: boolean
@@ -107,6 +108,7 @@ export default function EditArticleClient({ article }: { article: Article }) {
               className="w-full bg-white/5 border border-white/10 p-4 text-lg font-bold focus:border-accent outline-none transition-all"
             />
           </div>
+          <Field label="Label (Optional)" name="label" maxLength={40} defaultValue={article.label ?? ""} placeholder="Small text above the title. Leave empty to hide it." />
           <div className="space-y-2">
             <label className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Short_Description</label>
             <textarea

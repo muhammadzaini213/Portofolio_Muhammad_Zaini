@@ -18,6 +18,7 @@ export async function createArticle(formData: FormData, content: string) {
     data: {
       title,
       slug,
+      label: (formData.get("label") as string).trim() || null,
       desc: formData.get("desc") as string,
       img: (formData.get("img") as string) || null,
       content,
@@ -42,6 +43,7 @@ export async function updateArticle(id: string, formData: FormData, content: str
     data: {
       title,
       slug,
+      label: (formData.get("label") as string).trim() || null,
       desc: formData.get("desc") as string,
       img: (formData.get("img") as string) || null,
       content,

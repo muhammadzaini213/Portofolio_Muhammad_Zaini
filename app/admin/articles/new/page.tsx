@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { ChevronLeft, Save, Loader2 } from "lucide-react"
-import { LogoField } from "@/components/admin/fields"
+import { Field, LogoField } from "@/components/admin/fields"
 import { createArticle } from "../actions"
 
 const Editor = dynamic(() => import("@/components/admin/Editor"), {
@@ -60,6 +60,7 @@ export default function NewArticlePage() {
               placeholder="e.g. How I Built My First Unity Game"
             />
           </div>
+          <Field label="Label (Optional)" name="label" maxLength={40} placeholder="Small text above the title. Leave empty to hide it." />
           <div className="space-y-2">
             <label className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Short_Description (SEO + Preview)</label>
             <textarea

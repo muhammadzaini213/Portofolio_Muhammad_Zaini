@@ -6,10 +6,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default async function ArticlesPage() {
-  const articles = await prisma.article.findMany({
-    where: { published: true },
-    orderBy: ARTICLE_ORDER,
-  });
+  const [articles, siteConfig] = await Promise.all([
+    prisma.article.findMany({ where: { published: true }, orderBy: ARTICLE_ORDER }),
+    prisma.siteConfig.findUnique({ where: { id: 1 } }),
+  ]);
 
   const featured = articles.filter((a) => a.featured);
   const rest = articles.filter((a) => !a.featured);
@@ -33,10 +33,9 @@ export default async function ArticlesPage() {
           <h1 className="text-4xl md:text-7xl font-black mb-4 md:mb-6 leading-tight">
             Articles
           </h1>
-          <p className="text-white/60 text-base md:text-lg max-w-2xl leading-relaxed">
-            Thoughts on gameplay architecture, AI systems, and technical lessons learned 
-            from game development.
-          </p>
+          {siteConfig?.articlesIntro && (
+            <p className="text-white/60 text-base md:text-lg max-w-2xl leading-relaxed whitespace-pre-line">{siteConfig.articlesIntro}</p>
+          )}
         </header>
 
         {featured.length > 0 && (

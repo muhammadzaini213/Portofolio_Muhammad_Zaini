@@ -16,6 +16,7 @@ model SiteConfig {
   aboutText     String   @db.Text
   aboutSubtext  String   @db.Text
   profileImg    String
+  articlesIntro String?  @db.Text // pengantar halaman /articles
 }
 
 model Project {
@@ -40,6 +41,7 @@ model Article {
   slug      String   @unique
   title     String
   desc      String   @db.Text
+  label     String? // teks kecil di atas judul, misalnya "Technical Writing"
   img       String? // thumbnail, dipakai di daftar artikel dan pratinjau tautan
   content   String   @db.Text
   position  Int      @default(0) // urutan manual, lihat lib/order.ts

@@ -16,6 +16,7 @@ export async function updateSiteConfig(formData: FormData) {
       aboutText: formData.get("aboutText") as string,
       aboutSubtext: formData.get("aboutSubtext") as string,
       profileImg: formData.get("profileImg") as string,
+      articlesIntro: (formData.get("articlesIntro") as string).trim() || null,
     },
     create: {
       id: 1,
@@ -24,6 +25,7 @@ export async function updateSiteConfig(formData: FormData) {
       aboutText: formData.get("aboutText") as string,
       aboutSubtext: formData.get("aboutSubtext") as string,
       profileImg: formData.get("profileImg") as string,
+      articlesIntro: (formData.get("articlesIntro") as string).trim() || null,
     },
   })
   revalidatePath("/", "layout")
