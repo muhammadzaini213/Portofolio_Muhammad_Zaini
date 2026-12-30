@@ -4,9 +4,12 @@ import { adminListHref, CATEGORIES, groupByCategory, parseCategory } from "@/lib
 import { prisma } from "@/lib/prisma";
 import { formatDistanceToNow } from "date-fns";
 import { Award, Briefcase, FileText, GraduationCap, Plus, Settings, type LucideIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const RECENT_LIMIT = 8;
+/** Yang paling baru tampil sebagai kartu bergambar, sisanya sebagai baris. */
+const RECENT_CARDS = 3;
 
 const QUICK_ACTIONS: { href: string; label: string; Icon: LucideIcon }[] = [
   { href: "/admin/experience/new", label: "New_Experience", Icon: Plus },
@@ -22,14 +25,14 @@ const PANEL_TITLE = "text-[10px] uppercase tracking-widest text-white/50 font-bo
 export default async function AdminDashboard() {
   const [projects, articles, certificates, experience, education] = await Promise.all([
     prisma.project.findMany({
-      select: { id: true, title: true, category: true, featured: true, homeDisplay: true, createdAt: true },
+      select: { id: true, title: true, category: true, featured: true, homeDisplay: true, img: true, createdAt: true },
     }),
-    prisma.article.findMany({ select: { id: true, title: true, published: true, createdAt: true } }),
-    prisma.certificate.findMany({ select: { id: true, title: true, issuer: true, homeDisplay: true, createdAt: true } }),
+    prisma.article.findMany({ select: { id: true, title: true, published: true, img: true, createdAt: true } }),
+    prisma.certificate.findMany({ select: { id: true, title: true, issuer: true, homeDisplay: true, img: true, createdAt: true } }),
     prisma.experience.findMany({
-      select: { id: true, organization: true, createdAt: true, roles: { select: { end: true } } },
+      select: { id: true, organization: true, img: true, createdAt: true, roles: { select: { end: true } } },
     }),
-    prisma.education.findMany({ select: { id: true, school: true, end: true, createdAt: true } }),
+    prisma.education.findMany({ select: { id: true, school: true, end: true, img: true, createdAt: true } }),
   ]);
 
   const roles = experience.flatMap((e) => e.roles);
@@ -61,7 +64,7 @@ export default async function AdminDashboard() {
     },
   };
 
-  const recent: { href: string; title: string; type: string; Icon: LucideIcon; createdAt: Date }[] = [
+  const recent: { href: string; title: string; type: string; Icon: LucideIcon; img: string | null; isLogo?: boolean; createdAt: Date }[] = [
     ...projects.map((p) => {
       const category = parseCategory(p.category);
       return {
@@ -69,6 +72,7 @@ export default async function AdminDashboard() {
         title: p.title,
         type: CATEGORIES.find((c) => c.id === category)!.label,
         Icon: CATEGORY_ICONS[category],
+        img: p.img,
         createdAt: p.createdAt,
       };
     }),
@@ -77,6 +81,7 @@ export default async function AdminDashboard() {
       title: a.title,
       type: a.published ? "Article" : "Article (draft)",
       Icon: FileText,
+      img: a.img,
       createdAt: a.createdAt,
     })),
     ...certificates.map((c) => ({
@@ -84,6 +89,7 @@ export default async function AdminDashboard() {
       title: c.title,
       type: `Certificate, ${c.issuer}`,
       Icon: Award,
+      img: c.img,
       createdAt: c.createdAt,
     })),
     ...experience.map((e) => ({
@@ -91,6 +97,8 @@ export default async function AdminDashboard() {
       title: e.organization,
       type: "Experience",
       Icon: Briefcase,
+      img: e.img,
+      isLogo: true,
       createdAt: e.createdAt,
     })),
     ...education.map((e) => ({
@@ -98,6 +106,8 @@ export default async function AdminDashboard() {
       title: e.school,
       type: "Education",
       Icon: GraduationCap,
+      img: e.img,
+      isLogo: true,
       createdAt: e.createdAt,
     })),
   ]
@@ -137,9 +147,32 @@ export default async function AdminDashboard() {
       {/* Terbaru dari semua bagian */}
       <div className="bg-white/[0.02] border border-white/10">
         <p className={`${PANEL_TITLE} p-5 border-b border-white/5`}>Recently_Added</p>
+        {recent.length === 0 && <p className="p-5 text-white/40 text-xs">Nothing here yet.</p>}
+        {recent.length > 0 && (
+          <div className="grid lg:grid-cols-3 gap-4 p-4 border-b border-white/5">
+            {recent.slice(0, RECENT_CARDS).map(({ href, title, type, Icon, img, isLogo, createdAt }) => (
+              <Link key={href} href={href} className="group min-w-0 border border-white/10 hover:border-accent/50 transition-colors">
+                <div className="relative aspect-video overflow-hidden bg-white/[0.03] flex items-center justify-center">
+                  {img ? (
+                    <Image src={img} alt="" fill unoptimized className={isLogo ? "object-contain p-6" : "object-cover"} />
+                  ) : (
+                    <Icon size={32} aria-hidden className="text-accent/40" />
+                  )}
+                </div>
+                <div className="p-4">
+                  <p className="text-sm font-bold truncate group-hover:text-accent transition-colors">{title}</p>
+                  <p className="flex items-center gap-2 text-[10px] text-white/50 mt-1.5">
+                    <Icon size={12} aria-hidden className="shrink-0 text-accent/70" />
+                    <span className="truncate">{type}</span>
+                  </p>
+                  <p className="text-[10px] text-white/40 mt-1">{formatDistanceToNow(createdAt, { addSuffix: true })}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
         <div className="divide-y divide-white/5">
-          {recent.length === 0 && <p className="p-5 text-white/40 text-xs">Nothing here yet.</p>}
-          {recent.map(({ href, title, type, Icon, createdAt }) => (
+          {recent.slice(RECENT_CARDS).map(({ href, title, type, Icon, createdAt }) => (
             <Link key={href} href={href} className="flex items-center gap-4 p-4 hover:bg-white/[0.03] transition-all group">
               <Icon size={16} aria-hidden className="shrink-0 text-accent/70" />
               <div className="flex-1 min-w-0">
