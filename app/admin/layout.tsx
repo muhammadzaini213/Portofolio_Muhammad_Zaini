@@ -3,6 +3,17 @@ import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
+/** Urutannya mengikuti bagian di halaman depan (app/page.tsx). */
+const MENU = [
+  { href: "/admin", label: "DASHBOARD" },
+  { href: "/admin/experience", label: "EXPERIENCE" },
+  { href: "/admin/education", label: "EDUCATION" },
+  ...CATEGORIES.map((c) => ({ href: adminListHref(c.id), label: c.title.toUpperCase() })),
+  { href: "/admin/certificates", label: "CERTIFICATES" },
+  { href: "/admin/articles", label: "ARTICLES_LOG" },
+  { href: "/admin/settings", label: "SYS_SETTINGS" },
+];
+
 export default async function AdminLayout({
   children,
 }: {
@@ -37,35 +48,11 @@ export default async function AdminLayout({
         </div>
 
         <nav className="flex-1 space-y-1 font-mono text-xs">
-          <Link href="/admin" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> DASHBOARD
-          </Link>
-
-          {CATEGORIES.map((c) => (
-            <Link key={c.id} href={adminListHref(c.id)} className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> {c.title.toUpperCase()}
+          {MENU.map(({ href, label }) => (
+            <Link key={href} href={href} className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> {label}
             </Link>
           ))}
-
-          <Link href="/admin/articles" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> ARTICLES_LOG
-          </Link>
-
-          <Link href="/admin/certificates" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> CERTIFICATES
-          </Link>
-
-          <Link href="/admin/experience" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> EXPERIENCE
-          </Link>
-
-          <Link href="/admin/education" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> EDUCATION
-          </Link>
-
-          <Link href="/admin/settings" className="flex items-center gap-3 p-3 text-white/50 hover:text-accent hover:bg-white/[0.03] transition-all group">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity">{">"}</span> SYS_SETTINGS
-          </Link>
         </nav>
 
         <form action="/api/auth/logout" method="POST" className="mt-auto border-t border-white/5 pt-4">
